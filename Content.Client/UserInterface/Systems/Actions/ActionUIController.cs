@@ -21,8 +21,8 @@ using Content.Shared.Damage;
 using Content.Shared.Actions.Components;
 using Content.Shared.Charges.Systems;
 using Content.Shared.Ghost;
-using Content.Shared.Heretic;
 using Content.Shared.Input;
+using Content.Shared._Trauma.Actions;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Revenant.Components;
 using Content.Goobstation.Shared.Wraith.Components;
@@ -1724,10 +1724,14 @@ public sealed class ActionUIController : UIController, IOnStateChanged<GameplayS
         // If we were targeting something else we should stop
         StopTargeting();
 
-        // Goobstation
-        if (EntityManager.TryGetComponent(ent, out WorldTargetActionComponent? worldTarget) &&
-            worldTarget.Event is InstantWorldTargetActionEvent)
-            _actionsSystem?.TriggerAction(ent, true); // We just perform it and hope for the best :godo:
+        // Trauma: an action that shouldn't be targeted right now is simply performed
+        var shouldTarget = new ActionShouldTargetEvent(true);
+        EntityManager.EventBus.RaiseLocalEvent(ent, ref shouldTarget);
+        if (!shouldTarget.ShouldTarget)
+        {
+            _actionsSystem?.TriggerAction(ent);
+            return;
+        }
 
         SelectingTargetFor = uid;
         // TODO inform the server

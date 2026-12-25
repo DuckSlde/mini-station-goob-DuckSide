@@ -1396,7 +1396,7 @@ public abstract class SharedSpellsSystem : EntitySystem
     private bool IsTouchSpellDenied(EntityUid target)
     {
         var ev = new BeforeCastTouchSpellEvent(target);
-        RaiseLocalEvent(target, ev, true);
+        RaiseLocalEvent(target, ref ev, true);
 
         return ev.Cancelled;
     }

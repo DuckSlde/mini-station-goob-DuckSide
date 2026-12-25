@@ -14,10 +14,21 @@
     state: icon
   - type: Clothing
     sprite: _Goobstation/Heretic/amber_focus.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Holy: 1.25
+
+- type: entity
+  parent: ClothingNeckAmberFocus
+  id: ClothingNeckSharpMedal
+  name: sharp medal
+  description: Issued many times to those who have proven their strength, cutting off the fingers of those who have strayed once.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Heretic/Entities/sharp_medal.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Goobstation/Heretic/Entities/sharp_medal.rsi
+  - type: Tag
+    tags:
+    - SharpMedal
 
 - type: entity
   parent: ClothingNeckAmberFocus
@@ -31,11 +42,15 @@
   - type: Clothing
     sprite: _Goobstation/Heretic/eldritch_medalion.rsi
   - type: ThermalVision
-    thermalShader: null
+    useShader: false
     isEquipment: true
     isActive: true
     color: white
     drawOverlay: false
     lightRadius: 0
     toggleAction: null
-  - type: HereticClothing
+    userWhitelist:
+      components:
+      - Heretic
+      - Ghoul
+    whitelistCheckMind: true

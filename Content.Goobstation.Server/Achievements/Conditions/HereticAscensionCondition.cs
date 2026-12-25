@@ -1,6 +1,6 @@
-using Content.Server.Heretic.EntitySystems;
-using Content.Shared.Heretic;
-using Content.Shared.Heretic.Prototypes;
+using Content.Goobstation.Server._Trauma.Heretic.Systems;
+using Content.Goobstation.Shared._Trauma.Heretic.Components;
+using Content.Goobstation.Shared._Trauma.Heretic.Events;
 using Content.Shared.Mind;
 
 namespace Content.Goobstation.Server.Achievements.Conditions;
@@ -8,7 +8,7 @@ namespace Content.Goobstation.Server.Achievements.Conditions;
 public sealed partial class HereticAscensionCondition : AchievementCondition
 {
     [DataField]
-    public string? Path;
+    public HereticPath? Path;
 }
 
 public sealed class HereticAscensionConditionSystem : AchievementConditionSystem<HereticAscensionCondition>

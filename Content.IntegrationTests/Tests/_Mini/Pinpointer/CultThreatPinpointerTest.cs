@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-MiniStation-1.0
 
-using Content.Shared.Heretic;
+using Content.Goobstation.Shared._Trauma.Heretic.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Pinpointer;
 using Robust.Shared.GameObjects;

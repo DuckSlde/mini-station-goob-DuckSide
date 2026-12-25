@@ -55,6 +55,7 @@
   - type: Tag
     tags:
     - Trash
+    - AnyGlassShard # Trauma
   - type: SpaceGarbage
   - type: Damageable
     damageContainer: Inorganic
@@ -114,6 +115,7 @@
     tags:
       - GlassShard
       - Trash
+      - AnyGlassShard # Trauma
   - type: Extractable
     grindableSolutionName: shardglass
   - type: SolutionContainerManager
@@ -153,6 +155,7 @@
     tags:
       - ReinforcedGlassShard
       - Trash
+      - AnyGlassShard # Trauma
   - type: Extractable
     grindableSolutionName: shardrglass
   - type: SolutionContainerManager
@@ -193,6 +196,7 @@
     tags:
       - PlasmaGlassShard
       - Trash
+      - AnyGlassShard # Trauma
   - type: Extractable
     grindableSolutionName: shardpglass
   - type: SolutionContainerManager
@@ -237,6 +241,7 @@
     tags:
       - UraniumGlassShard
       - Trash
+      - AnyGlassShard # Trauma
   - type: Extractable
     grindableSolutionName: sharduglass
   - type: SolutionContainerManager

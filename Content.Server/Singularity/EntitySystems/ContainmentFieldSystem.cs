@@ -31,7 +31,7 @@ public sealed class ContainmentFieldSystem : EntitySystem
         var otherBody = args.OtherEntity;
 
         // Goobstation
-        var ev = new ContainmentFieldThrowEvent(uid);
+        var ev = new ContainmentFieldThrowEvent(otherBody, uid); // Trauma - added entity
         RaiseLocalEvent(otherBody, ref ev);
         if (ev.Cancelled)
             return;

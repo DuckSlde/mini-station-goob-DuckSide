@@ -5,7 +5,7 @@ using System.Numerics;
 using Content.Client.Gameplay;
 using Content.Goobstation.Common.Weapons;
 using Content.Goobstation.Common.Weapons.MeleeDash;
-using Content.Shared._Goobstation.Heretic.Components;
+using Content.Goobstation.Shared._Trauma.Heretic.Components.PathSpecific.Rust;
 using Content.Shared._White.Blink;
 using Content.Shared.CCVar;
 using Content.Shared.CombatMode;
@@ -209,6 +209,9 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         var xform = Transform(target);
         var targetCoordinates = xform.Coordinates;
         var targetLocalAngle = xform.LocalRotation;
+
+        if (RaiseInRangeEvent(user, target, range, targetCoordinates, targetLocalAngle, out var inRange)) // Trauma
+            return inRange;
 
         return Interaction.InRangeUnobstructed(user, target, targetCoordinates, targetLocalAngle, range, overlapCheck: false);
     }

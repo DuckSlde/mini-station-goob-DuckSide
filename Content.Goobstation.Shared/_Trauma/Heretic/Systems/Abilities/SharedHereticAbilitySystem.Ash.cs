@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using Content.Shared.Atmos.Components;
+using Content.Goobstation.Shared._Trauma.Heretic.Components;
+using Content.Goobstation.Shared._Trauma.Heretic.Components.PathSpecific.Ash;
+using Content.Goobstation.Shared._Trauma.Heretic.Events;
+namespace Content.Goobstation.Shared._Trauma.Heretic.Systems.Abilities;
+
+public abstract partial class SharedHereticAbilitySystem
+{
+    [SubscribeLocalEvent]
+    private void OnVolcanoBlast(EventHereticVolcanoBlast args)
+    {
+        if (!TryUseAbility(args, false))
+            return;
+
+        var ent = args.Performer;
+
+        if (!StatusNew.TrySetStatusEffectDuration(ent, args.StatusEffect, TimeSpan.FromSeconds(2)))
+            return;
+
+        args.Handled = true;
+
+        var fireBlasted = EnsureComp<FireBlastedComponent>(ent);
+        fireBlasted.Damage = -2f;
+
+        if (!Heretic.TryGetHereticComponent(ent, out var heretic, out _) ||
+            heretic.CurrentPath != HereticPath.Ash)
+            return;
+
+        if (IsAshSpellEmpowered(ent))
+        {
+            fireBlasted.MaxBounces += 2;
+            fireBlasted.BeamTime *= 0.8;
+        }
+
+        if (!heretic.Ascended)
+            return;
+
+        fireBlasted.MaxBounces += 3;
+        fireBlasted.BeamTime *= 0.7;
+    }
+
+    protected bool IsAshSpellEmpowered(EntityUid uid)
+    {
+        return CompOrNull<FlammableComponent>(uid)?.FireStacks >= 3f;
+    }
+}

@@ -84,3 +84,8 @@ fracture-examine-message-15 =
 fracture-examine-message-16 =
     We thought we were predators,
     but we are prey
+
+// Trauma heretic port
+blade-arena-crit-message = The mansus is pleased with your performance, you may leave now.
+
+blade-arena-crit-message-heretic = You have done well, you may leave now.

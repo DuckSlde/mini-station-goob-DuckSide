@@ -286,6 +286,9 @@ namespace Content.Shared.Examine
             // Goobstation Change: I dont seem to have a way to get the event of examination to happen after EVERYTHING else, so fuck it.
             var examineCompletedEvent = new ExamineCompletedEvent(newMessage, entity, examiner.Value);
             RaiseLocalEvent(entity, examineCompletedEvent);
+            var userEv = new UserExaminedEvent(newMessage, entity);
+            RaiseLocalEvent(examiner.Value, ref userEv);
+            newMessage = userEv.Message;
             // pop color tag
             newMessage.Pop();
 

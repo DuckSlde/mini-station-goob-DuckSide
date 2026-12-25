@@ -7,10 +7,9 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_ash.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - NightwatcherSecret
+    knowledge: NightwatcherSecret
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathAsh
   conditions:
@@ -35,10 +34,9 @@
   icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - GraspOfAsh
+    knowledge: GraspOfAsh
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathAsh
   conditions:
@@ -49,18 +47,16 @@
     whitelist:
     - Ash
 
-# side
 - type: listing
   id: HereticAshPath3
   name: knowledge-path-ash-s3-name
   description: knowledge-path-ash-s3-desc
-  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: ashen_shift }
+  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - AshenShift
+    knowledge: MarkOfAsh
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathAsh
   conditions:
@@ -71,15 +67,15 @@
     whitelist:
     - Ash
 
+# side
 - type: listing
   id: HereticAshPath4
   name: knowledge-path-ash-s4-name
   description: knowledge-path-ash-s4-desc
-  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
+  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: ashen_shift }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MarkOfAsh
+    knowledge: AshenShift
   cost:
     KnowledgePoint: 2
   categories:
@@ -99,8 +95,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: volcano_blast }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - VolcanicBlast
+    knowledge: VolcanicBlast
   cost:
     KnowledgePoint: 2
   categories:
@@ -113,18 +108,37 @@
     whitelist:
     - Ash
 
+- type: listing
+  id: HereticAshArmor
+  name: knowledge-path-ash-armor-name
+  description: knowledge-path-ash-armor-desc
+  icon: { sprite: _Goobstation/Heretic/Clothing/OuterClothing/ashen_armor.rsi, state: icon }
+  raiseProductEventOnMind: true
+  productEvent: !type:EventHereticAddKnowledge
+    knowledge: ArmorAsh
+  cost:
+    KnowledgePoint: 1
+  categories:
+  - HereticPathSpecial
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 5
+    whitelist:
+    - Ash
+
 # side
 - type: listing
   id: HereticAshPath6
   name: knowledge-path-ash-s6-name
   description: knowledge-path-ash-s6-desc
-  icon: { sprite: _Goobstation/Heretic/mad_mask.rsi, state: icon }
+  icon: { sprite: _Goobstation/Heretic/Entities/lantern.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MaskOfMadness
+    knowledge: CrackedLantern
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 2
   categories:
   - HereticPathAsh
   conditions:
@@ -142,8 +156,7 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_ash.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - FieryBlade
+    knowledge: FieryBlade
   cost:
     KnowledgePoint: 2
   categories:
@@ -164,10 +177,9 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: nightwatcher_rebirth }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - NightwatcherRebirth
+    knowledge: NightwatcherRebirth
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 2
   categories:
   - HereticPathAsh
   conditions:
@@ -185,10 +197,9 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: ashlord_rite1 }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - AscensionAsh
+    knowledge: AscensionAsh
   cost:
-    KnowledgePoint: 3
+    KnowledgePoint: 2
   categories:
   - HereticPathAsh
   conditions:

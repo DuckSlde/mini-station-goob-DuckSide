@@ -46,3 +46,22 @@ public sealed class TemperatureChangeAttemptEvent : CancellableEntityEventArgs
         TemperatureDelta = delta;
     }
 }
+
+/// <summary>
+/// This event is raised before heat is exchanged so that the conductance of the exchange can be changed.
+/// </summary>
+[ByRefEvent]
+public record struct BeforeHeatExchangeEvent() : IInventoryRelayEvent
+{
+    public SlotFlags TargetSlots { get; } = ~SlotFlags.POCKET;
+
+    public EntityUid Target;
+    public float OurTemp;
+    public float OtherTemp;
+    public bool Cancelled;
+
+    /// <summary>
+    /// A multiplicative modifier for heat transfers on the entity this event is being raised to.
+    /// </summary>
+    public float HeatTransferModifier = 1f;
+}

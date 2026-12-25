@@ -158,6 +158,7 @@
   - type: Tag
     tags:
       - Window
+      - Directional # Trauma
       - DirectionalWindow # Goob
   - type: MeleeSound
     soundGroups:

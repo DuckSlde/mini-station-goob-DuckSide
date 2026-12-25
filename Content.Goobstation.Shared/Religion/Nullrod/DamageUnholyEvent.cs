@@ -11,3 +11,9 @@ public sealed class DamageUnholyEvent(EntityUid target, EntityUid? origin = null
 
     public EntityUid? Origin = origin;
 }
+
+/// <summary>
+/// Raised on an entity that just became or stopped being an unholy servant.
+/// </summary>
+[ByRefEvent]
+public readonly record struct UnholyStatusChangedEvent(EntityUid Target, EntityUid Source, bool Added);

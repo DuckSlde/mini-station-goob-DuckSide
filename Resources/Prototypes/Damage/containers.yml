@@ -89,3 +89,13 @@
   supportedTypes: # Goobstation
   - Holy
   - Shock
+
+- type: damageContainer # Trauma
+  id: SiliconMetaphysical
+  supportedGroups:
+  - Brute
+  - Electronic
+  - Metaphysical
+  supportedTypes:
+  - Heat
+  - Shock

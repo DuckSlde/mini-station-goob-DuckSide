@@ -65,6 +65,9 @@
     price: 0
   - type: StackPrice
     price: 7.5
+  - type: Tag
+    tags:
+    - RodMetal # Trauma
   - type: Extractable
     grindableSolutionName: rod
   # Goob start - Afterlight synths

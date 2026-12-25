@@ -2,7 +2,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Goobstation.Common.Grab;
-using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Trauma.Heretic;
 using Content.Shared._ST.Interaction; // Goob
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;

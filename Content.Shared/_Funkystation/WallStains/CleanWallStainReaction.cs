@@ -5,7 +5,8 @@ namespace Content.Shared._Funkystation.WallStains;
 
 public sealed partial class CleanWallStainReaction : EntityEffect
 {
-    public override void RaiseEvent(EntityUid target, IEntityEffectRaiser args, float amount, EntityUid? origin)
+    public override void RaiseEvent(EntityUid target, IEntityEffectRaiser args, float amount, EntityUid? origin,
+        bool predicted = true)
     {
         var entMan = IoCManager.Resolve<IEntityManager>();
 

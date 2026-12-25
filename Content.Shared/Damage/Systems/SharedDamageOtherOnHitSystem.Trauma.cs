@@ -1,4 +1,5 @@
 using Content.Shared._ES.Camera;
+using Content.Shared._Trauma.Throwing;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Camera;
 using Content.Shared.Coordinates;
@@ -50,7 +51,14 @@ public abstract partial class SharedDamageOtherOnHitSystem
         if (args.Target == args.Component.Thrower) // Goobstation - Mjolnir
             return;
 
-        var dmg = _damageable.ChangeDamage(args.Target, component.Damage * _damageable.UniversalThrownDamageModifier, component.IgnoreResistances, origin: args.Component.Thrower);
+        var damage = component.Damage * _damageable.UniversalThrownDamageModifier;
+
+        var attemptEv = new BeforeDamageOtherOnHitEvent(args.Component.Thrower, args.Target, damage, new());
+        RaiseLocalEvent(uid, ref attemptEv);
+        if (attemptEv.Cancelled)
+            return;
+
+        var dmg = _damageable.ChangeDamage(args.Target, attemptEv.BaseDamage + attemptEv.BonusDamage, component.IgnoreResistances, origin: args.Component.Thrower);
 
         // For stuff that cares about it being attacked. GOOBSTATION!!!
         var attackedEvent = new AttackedEvent(args.Thrown, uid, args.Target.ToCoordinates());
@@ -68,7 +76,7 @@ public abstract partial class SharedDamageOtherOnHitSystem
             _color.RaiseEffect(Color.Red, _target, Filter.Pvs(args.Target, entityManager: EntityManager));
         }
 
-        _gun.PlayImpactSound(args.Target, dmg, null, false, args.Component.Thrower); // Goob - thrower predicted it
+        _gun.PlayImpactSound(args.Target, dmg, component.SoundHit, component.ForceSound, args.Component.Thrower); // Goob - thrower predicted it
         // Goob - server sends the kick to the target, clients would otherwise kick again on every reprediction
         if (_net.IsServer && _physicsQuery.TryComp(uid, out var body) && body.LinearVelocity.LengthSquared() > 0f)
         {

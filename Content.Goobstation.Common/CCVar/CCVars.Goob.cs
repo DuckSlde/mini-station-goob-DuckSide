@@ -704,9 +704,10 @@ public sealed partial class GoobCVars
 
     /// <summary>
     /// Should heretic ascension ritual be cancelled if heretic hasn't completed their objectives.
+    /// Read by the shared heretic system, so it has to be replicated to the client.
     /// </summary>
     public static readonly CVarDef<bool> AscensionRequiresObjectives =
-        CVarDef.Create("heretic.ascension_requires_objectives", true, CVar.SERVERONLY);
+        CVarDef.Create("heretic.ascension_requires_objectives", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
     /// A multiplier for bloodloss damage and heal.

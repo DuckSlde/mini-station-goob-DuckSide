@@ -2,7 +2,7 @@
 
 using Content.Shared.Atmos;
 using Content.Shared.FixedPoint;
-using Content.Shared._Shitcode.Heretic.SpriteOverlay;
+using Content.Shared._Trauma.Heretic.Components;
 using Content.Shared.Damage;
 using Content.Shared.Physics;
 using Robust.Shared.GameStates;

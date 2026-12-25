@@ -64,8 +64,13 @@ public sealed class MeleeWeaponSystem : SharedMeleeWeaponSystem
         if (session is { } pSession)
         {
             (targetCoordinates, targetLocalAngle) = _lag.GetCoordinatesAngle(target, pSession);
+            if (RaiseInRangeEvent(user, target, range, targetCoordinates, targetLocalAngle, out var inRange)) // Trauma
+                return inRange;
             return Interaction.InRangeUnobstructed(user, target, targetCoordinates, targetLocalAngle, range, overlapCheck: false);
         }
+
+        if (RaiseInRangeEvent(user, target, range, null, null, out var result)) // Trauma
+            return result;
 
         return Interaction.InRangeUnobstructed(user, target, range);
     }

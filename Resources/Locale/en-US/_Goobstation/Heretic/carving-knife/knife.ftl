@@ -9,3 +9,6 @@ alert-carving-trigger-message =
     {" "}[button label="Teleport" timer={$timer} id="{$id}" uid={$uid} coords ="{$coords}"]
     {" "}
 alert-carving-trigger-message-coords = {$uid}, {$x}, {$y}
+
+// Trauma heretic port
+carving-knife-ui-tooltip = {$name}. {$desc}

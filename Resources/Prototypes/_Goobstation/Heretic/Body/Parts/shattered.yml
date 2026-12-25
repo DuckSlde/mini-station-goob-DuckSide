@@ -1,0 +1,232 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Mini port of Trauma's Shattered risen: ours builds species bodies out of body parts,
+# so the "organs" of Trauma's body become parts. Integrity values are taken from Trauma as is.
+
+- type: entity
+  id: PartShattered
+  parent: [BaseItem, BasePart]
+  name: "shattered body part"
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
+  - type: Icon
+    sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
+  - type: BodyPart
+    species: Shattered
+  - type: Woundable
+    canBleed: false
+    traumaDeductions:
+      Dismemberment: 1
+  - type: WoundableVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: _Shitmed/Mobs/Effects/brute_damage.rsi
+        color: "#000000"
+
+- type: entity
+  id: ChestShattered
+  name: "shattered chest"
+  parent: [PartShattered, BaseChest]
+  components:
+  - type: Sprite
+    state: "torso"
+  - type: Icon
+    state: "torso"
+  - type: Woundable
+    integrity: 600
+    integrityCap: 600
+    thresholds:
+      Minor: 270
+      Moderate: 180
+      Severe: 90
+      Critical: 45
+      Mangled: 0
+  - type: BodyPart
+    # no groin and no inner organs: the chest carries the legs
+    children:
+      groin: null
+      right leg:
+        id: right leg
+        type: Leg
+      left leg:
+        id: left leg
+        type: Leg
+    organs:
+      heart: null
+      lungs: null
+
+- type: entity
+  id: HeadShattered
+  name: "shattered head"
+  parent: [PartShattered, BaseHead]
+  components:
+  - type: Sprite
+    state: "head"
+  - type: Icon
+    state: "head"
+  - type: Woundable
+    integrity: 250
+    integrityCap: 250
+    thresholds:
+      Minor: 225
+      Moderate: 150
+      Severe: 75
+      Critical: 38
+      Mangled: 0
+  - type: BodyPart
+    organs:
+      eyes: null
+      tongue: null
+
+- type: entity
+  id: LeftArmShattered
+  name: "shattered left arm"
+  parent: [PartShattered, BaseLeftArm]
+  components:
+  - type: Sprite
+    state: "l_arm"
+  - type: Icon
+    state: "l_arm"
+  - type: Woundable
+    integrity: 250
+    integrityCap: 250
+    thresholds:
+      Minor: 225
+      Moderate: 150
+      Severe: 75
+      Critical: 38
+      Mangled: 0
+
+- type: entity
+  id: RightArmShattered
+  name: "shattered right arm"
+  parent: [PartShattered, BaseRightArm]
+  components:
+  - type: Sprite
+    state: "r_arm"
+  - type: Icon
+    state: "r_arm"
+  - type: Woundable
+    integrity: 250
+    integrityCap: 250
+    thresholds:
+      Minor: 225
+      Moderate: 150
+      Severe: 75
+      Critical: 38
+      Mangled: 0
+
+- type: entity
+  id: LeftHandShattered
+  name: "shattered left hand"
+  parent: [PartShattered, BaseLeftHand]
+  components:
+  - type: Sprite
+    state: "l_hand"
+  - type: Icon
+    state: "l_hand"
+  - type: Woundable
+    integrity: 140
+    integrityCap: 140
+    thresholds:
+      Minor: 125
+      Moderate: 70
+      Severe: 45
+      Critical: 22
+      Mangled: 0
+
+- type: entity
+  id: RightHandShattered
+  name: "shattered right hand"
+  parent: [PartShattered, BaseRightHand]
+  components:
+  - type: Sprite
+    state: "r_hand"
+  - type: Icon
+    state: "r_hand"
+  - type: Woundable
+    integrity: 140
+    integrityCap: 140
+    thresholds:
+      Minor: 125
+      Moderate: 70
+      Severe: 45
+      Critical: 22
+      Mangled: 0
+
+- type: entity
+  id: LeftLegShattered
+  name: "shattered left leg"
+  parent: [PartShattered, BaseLeftLeg]
+  components:
+  - type: Sprite
+    state: "l_leg"
+  - type: Icon
+    state: "l_leg"
+  - type: Woundable
+    integrity: 250
+    integrityCap: 250
+    thresholds:
+      Minor: 225
+      Moderate: 150
+      Severe: 75
+      Critical: 38
+      Mangled: 0
+
+- type: entity
+  id: RightLegShattered
+  name: "shattered right leg"
+  parent: [PartShattered, BaseRightLeg]
+  components:
+  - type: Sprite
+    state: "r_leg"
+  - type: Icon
+    state: "r_leg"
+  - type: Woundable
+    integrity: 250
+    integrityCap: 250
+    thresholds:
+      Minor: 225
+      Moderate: 150
+      Severe: 75
+      Critical: 38
+      Mangled: 0
+
+- type: entity
+  id: LeftFootShattered
+  name: "shattered left foot"
+  parent: [PartShattered, BaseLeftFoot]
+  components:
+  - type: Sprite
+    state: "l_foot"
+  - type: Icon
+    state: "l_foot"
+  - type: Woundable
+    integrity: 140
+    integrityCap: 140
+    thresholds:
+      Minor: 125
+      Moderate: 70
+      Severe: 45
+      Critical: 22
+      Mangled: 0
+
+- type: entity
+  id: RightFootShattered
+  name: "shattered right foot"
+  parent: [PartShattered, BaseRightFoot]
+  components:
+  - type: Sprite
+    state: "r_foot"
+  - type: Icon
+    state: "r_foot"
+  - type: Woundable
+    integrity: 140
+    integrityCap: 140
+    thresholds:
+      Minor: 125
+      Moderate: 70
+      Severe: 45
+      Critical: 22
+      Mangled: 0

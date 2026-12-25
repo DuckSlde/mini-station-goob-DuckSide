@@ -22,8 +22,8 @@
     energy: 1.5
     softness: 1
     castShadows: false
-  - type: RustRequiresPathStage
-    pathStage: 11 # Can't rust
+  - type: RustableSurface # Trauma heretic
+    minPassiveLevel: 4 # Can't rust
 
 - type: entity
   parent: BaseWall
@@ -45,8 +45,8 @@
     shader: unshaded
   - type: Occluder
     enabled: false
-  - type: RustRequiresPathStage
-    pathStage: 11 # Can't rust
+  - type: RustableSurface # Trauma heretic
+    minPassiveLevel: 4 # Can't rust
 
 # TG parity: the re-trap walls dissolve after ten seconds, unlike the arena ring.
 - type: entity
@@ -70,8 +70,8 @@
     key: walls
     base: necropolis
   - type: Destructible
-  - type: RustRequiresPathStage
-    pathStage: 11 # Can't rust
+  - type: RustableSurface # Trauma heretic
+    minPassiveLevel: 4 # Can't rust
 
 # Temporary wall of the ash drake's lava arena (TG drakewall).
 - type: entity

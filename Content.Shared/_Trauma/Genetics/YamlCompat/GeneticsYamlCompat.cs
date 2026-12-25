@@ -12,6 +12,7 @@ using Content.Shared.EntityConditions;
 using Content.Shared.EntityEffects;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Mind;
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 using Content.Shared.Timing;
@@ -781,17 +782,34 @@ public sealed partial class WhitelistCondition : EntityConditionBase<WhitelistCo
     [DataField]
     public EntityWhitelist? Blacklist;
 
+    [DataField]
+    public LocId? GuidebookText;
+
+    /// <summary>
+    /// Heretic port: when the entity itself fails the whitelists, its mind is checked as well.
+    /// </summary>
+    [DataField]
+    public bool CheckMind;
+
     public override string EntityConditionGuidebookText(IPrototypeManager prototype)
-        => string.Empty;
+        => GuidebookText == null ? string.Empty : Loc.GetString(GuidebookText.Value);
 }
 
 public sealed partial class WhitelistConditionSystem : EntityConditionSystem<MetaDataComponent, WhitelistCondition>
 {
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
 
     protected override void Condition(Entity<MetaDataComponent> ent, ref EntityConditionEvent<WhitelistCondition> args)
     {
-        args.Result = _whitelist.CheckBoth(ent, blacklist: args.Condition.Blacklist, whitelist: args.Condition.Whitelist);
+        var cond = args.Condition;
+        args.Result = _whitelist.CheckBoth(ent, blacklist: cond.Blacklist, whitelist: cond.Whitelist);
+
+        if (args.Result || !cond.CheckMind)
+            return;
+
+        args.Result = _mind.TryGetMind(ent, out var mind, out _) &&
+                      _whitelist.CheckBoth(mind, blacklist: cond.Blacklist, whitelist: cond.Whitelist);
     }
 }
 

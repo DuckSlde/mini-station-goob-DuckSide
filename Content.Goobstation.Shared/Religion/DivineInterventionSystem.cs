@@ -87,16 +87,15 @@ public sealed partial class DivineInterventionSystem : EntitySystem
     /// <summary>
     /// Handles EntityTargetActionEvent spells.
     /// </summary>
-    private void OnTouchSpellAttempt(BeforeCastTouchSpellEvent args)
+    private void OnTouchSpellAttempt(ref BeforeCastTouchSpellEvent args)
     {
-        if (args.Target is not { } target)
-            return;
+        var target = args.Target;
 
         if (ShouldDeny(target, out var denyingItem)
             && denyingItem != null
             && Exists(denyingItem.Value))
         {
-            args.Cancel();
+            args.Cancelled = true; // Trauma - the event is a record struct now
             if (args.DoEffects)
                 DenialEffects(denyingItem.Value, target);
         }
@@ -108,7 +107,7 @@ public sealed partial class DivineInterventionSystem : EntitySystem
     private void OnTouchSpellDenied(EntityUid uid, DivineInterventionComponent comp, TouchSpellDenialRelayEvent args)
     {
         var ev = new BeforeCastTouchSpellEvent(uid);
-        RaiseLocalEvent(uid, ev, true);
+        RaiseLocalEvent(uid, ref ev, true);
 
         if (ev.Cancelled)
             args.Cancel();
@@ -120,7 +119,7 @@ public sealed partial class DivineInterventionSystem : EntitySystem
     public bool TouchSpellDenied(EntityUid uid)
     {
         var ev = new BeforeCastTouchSpellEvent(uid);
-        RaiseLocalEvent(uid, ev, true);
+        RaiseLocalEvent(uid, ref ev, true);
 
         return ev.Cancelled;
     }

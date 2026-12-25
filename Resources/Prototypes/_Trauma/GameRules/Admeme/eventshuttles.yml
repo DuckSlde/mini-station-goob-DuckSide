@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Called by the heretic rule when a heretic ascends (Trauma: HereticRuleComponent.ERTEvent).
+# The team arrives late and unannounced. Trauma delays the rule by 15-20 minutes; our station
+# events only take a fixed delay.
+- type: entity
+  parent: SpawnERTSecurity
+  id: SpawnERTSecurityDelayed
+  components:
+  - type: StationEvent
+    startAnnouncement: null
+    startAudio: null
+    duration: 900

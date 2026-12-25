@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Trauma shaders used by the heretic port (FearOverlay, ClientEldritchPaperSystem)
+
+- type: shader
+  id: Horror
+  kind: source
+  path: "/Textures/_Trauma/Shaders/horror.swsl"
+  params:
+    pulseSpeed: 4.0
+    shadowSoftness: 0.3
+
+- type: shader
+  id: Pixelate
+  kind: source
+  path: "/Textures/_Trauma/Shaders/pixelate.swsl"
+  params:
+    pixelSize: 6.0 # Looks best for cards idk

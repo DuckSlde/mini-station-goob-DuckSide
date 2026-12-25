@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
-using Content.Shared._Shitcode.Heretic.Systems;
+using Content.Goobstation.Shared._Trauma.Heretic.Systems;
 using Content.Shared.CombatMode;
 using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Heretic;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Whitelist;
@@ -48,8 +47,8 @@ public sealed partial class MultihitSystem : EntitySystem
         if (!_heretic.TryGetHereticComponent(args.User, out var heretic, out _))
             return;
 
-        args.Handled = (args.RequiredPath == null || heretic.CurrentPath == args.RequiredPath) &&
-                       heretic.PathStage >= args.MinPathStage;
+        args.Handled = (args.RequiredPath is not { } requiredPath || heretic.CurrentPath == requiredPath) &&
+                       heretic.PathStage >= args.MinPathStage && heretic.PathStage <= args.MaxPathStage;
     }
 
     private void OnHit(MeleeHitEvent args)

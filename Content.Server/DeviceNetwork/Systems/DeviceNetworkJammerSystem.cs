@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Trauma.Heretic;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.DeviceNetwork.Events;
 using Content.Shared.DeviceNetwork.Systems;
@@ -26,7 +26,9 @@ public sealed class DeviceNetworkJammerSystem : SharedDeviceNetworkJammerSystem
         if (ev.Cancelled)
             return;
 
-        if (HasComp<MansusGraspAffectedComponent>(ev.SenderTransform.ParentUid)) // Goobstation
+        var attemptEv = new ParentPacketReceiveAttemptEvent(); // Goobstation, Trauma - heretic's Mansus Grasp blocks devices
+        RaiseLocalEvent(ev.SenderTransform.ParentUid, ref attemptEv);
+        if (attemptEv.Cancelled)
         {
             ev.Cancel();
             return;

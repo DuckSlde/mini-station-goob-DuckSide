@@ -74,6 +74,12 @@ public sealed partial class MeleeWeaponComponent : Component
     public bool ResistanceBypass = false;
 
     /// <summary>
+    /// If false, attacks with this weapon can't be parried (counter attacked).
+    /// </summary>
+    [DataField]
+    public bool CanBeParried = true; // Trauma
+
+    /// <summary>
     /// Base damage for this weapon. Can be modified via heavy damage or other means.
     /// </summary>
     [DataField(required: true), AutoNetworkedField]

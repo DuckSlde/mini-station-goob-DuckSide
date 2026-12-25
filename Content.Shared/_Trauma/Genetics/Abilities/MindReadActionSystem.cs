@@ -50,7 +50,7 @@ public sealed partial class MindReadActionSystem : EntitySystem
         }
 
         var ev = new BeforeCastTouchSpellEvent(target);
-        RaiseLocalEvent(target, ev);
+        RaiseLocalEvent(target, ref ev); // Trauma - the event is a record struct now
         if (ev.Cancelled)
         {
             _popup.PopupEntity(Loc.GetString("MutationMindReader-popup-mind-protected", ("target", identity)), user, user);

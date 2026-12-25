@@ -10,6 +10,7 @@
   - category: Stamina
   - alertType: ChangelingBiomass # goobstation - changelings
   - alertType: ChangelingChemicals # goobstation - changelings
+  - alertType: ParryExhaustion # Trauma
   - alertType: SuitPower
   - alertType: ModsuitPower # Goobstation - Modsuits
   - category: Internals
@@ -36,6 +37,15 @@
   - alertType: Offer # CorvaxGoob-Offer
   - alertType: Stealthy
   - alertType: ShadowCloak # Goobstation
+  # Trauma heretic alerts
+  - alertType: ForestAdmonitions
+  - alertType: CrucibleSoul
+  - alertType: CrucibleSoulCooldown
+  - alertType: DuskAndDawn
+  - alertType: WoundedSoldier
+  - alertType: WoundedSoldierCooldown
+  - alertType: EldritchSlumber
+  - alertType: InfluenceXRay
   - alertType: DragonPower # Goobstation
   - category: Ninjutsu # Goobstation
   - category: Counter # WD EDIT

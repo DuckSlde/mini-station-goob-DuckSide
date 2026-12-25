@@ -233,8 +233,8 @@ public sealed partial class GrabIntentSystem
         meleeWeaponComponent.NextAttack = grabIntentComp.StageChangeCooldown * attackRateEv.Multipliers + max;
         Dirty(pullerUid, meleeWeaponComponent);
 
-        var beforeEvent = new BeforeHarmfulActionEvent(pullerUid, HarmfulActionType.Grab);
-        RaiseLocalEvent(pullable.Owner, beforeEvent);
+        var beforeEvent = new BeforeHarmfulActionEvent(pullerUid, pullable.Owner, HarmfulActionType.Grab); // Trauma - target
+        RaiseLocalEvent(pullable.Owner, ref beforeEvent);
         if (beforeEvent.Cancelled)
             return false;
 

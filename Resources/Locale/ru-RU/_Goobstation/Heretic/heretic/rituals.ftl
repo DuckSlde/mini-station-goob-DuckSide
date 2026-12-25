@@ -78,3 +78,17 @@ heretic-ritual-flesh-ascend = Последний гимн жреца
 
 heretic-ritual-void-blade = Мерцание зимы
 heretic-ritual-void-ascend = Вальс конца времён
+
+heretic-ritual-fail-ghoul-limit = Достигнут предел гулей!
+
+heretic-ritual-fail-ghoulify = Нет тела, которое можно обратить в гуля.
+
+heretic-ritual-fail-no-id-card = Ритуал требует карту.
+
+heretic-ritual-fail-sacrifice-lock = Недостаточно трупов без сердца.
+
+heretic-ritual-fail-sacrifice-not-enough = Недостаточно трупов.
+
+heretic-ritual-knowledge-items = Для ритуала знания нужны: {$itemlist}
+
+heretic-ritual-none = Нет

@@ -1014,6 +1014,19 @@
     size: Small
     sprite: _Goobstation/Heretic/Blades/eldrich_blade-toy-inhands.rsi
 
+# Heretic port (Trauma-Station)
+- type: entity
+  parent: ToyBladeEldritch
+  id: ToyBladeRust
+  suffix: Toy
+  name: replica rusted blade
+  description: This crescent blade is decrepit, wasting to rust. Yet still it bites, ripping flesh and bone with jagged, rotten plastic.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Heretic/Blades/blade_rust.rsi
+  - type: Item
+    sprite: _Goobstation/Heretic/Blades/blade_rust-inhand.rsi
+
 
 - type: entity
   parent: BasePlushie

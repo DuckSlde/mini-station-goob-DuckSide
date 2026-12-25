@@ -1,4 +1,4 @@
-﻿using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.EntityEffects.Effects;
@@ -9,7 +9,6 @@ using Content.Shared.Localizations;
 using Content.Shared.Temperature.Components;
 using Robust.Shared.Prototypes;
 using Content.Shared.Damage;
-using Content.Shared._Shitcode.Heretic.Components;
 
 namespace Content.Shared.EntityEffects.Effects.Damage;
 

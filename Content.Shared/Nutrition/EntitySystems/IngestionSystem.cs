@@ -1,4 +1,5 @@
-﻿using Content.Shared.FixedPoint;
+using Content.Shared._Trauma.Nutrition;
+using Content.Shared.FixedPoint;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
@@ -397,6 +398,9 @@ public sealed partial class IngestionSystem : EntitySystem
         // Tell the food that it's time to die.
         var finishedEv = new FullyEatenEvent(args.User);
         RaiseLocalEvent(food, ref finishedEv);
+
+        var ateEv = new FullyAteEvent(food, args.User);
+        RaiseLocalEvent(entity.Owner, ref ateEv);
 
         var afterEatingEv = new AfterEatingEvent(food);// goob moth eating
         RaiseLocalEvent(entity.Owner, ref afterEatingEv);// goob moth eating

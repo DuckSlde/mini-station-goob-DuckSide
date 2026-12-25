@@ -12,17 +12,17 @@ knowledge-path-ash-s2-desc =
 
     Your Mansus Grasp will burn the eyes of the victim, damaging them and blurring their vision.
 
-knowledge-path-ash-s3-name = Ashen Shift
+knowledge-path-ash-s3-name = Mark of Ash
 knowledge-path-ash-s3-desc =
-    He knew how to walk between the planes.
-
-    Grants you Ashen Passage, a spell that lets you phase out of reality and traverse a very short distance, passing though any walls.
-
-knowledge-path-ash-s4-name = Mark of Ash
-knowledge-path-ash-s4-desc =
     He was a very particular man, always watching in the dead of night.
     But in spite of his duty, he regularly tranced through the Manse with his blazing lantern held high.
     He shone brightly in the darkness, until the blaze begin to die.
+
+    Grants you Ashen Passage, a spell that lets you phase out of reality and traverse a very short distance, passing though any walls.
+
+knowledge-path-ash-s4-name = Ashen Passsage
+knowledge-path-ash-s4-desc =
+    He knew how to walk between the planes.
 
     Your Mansus Grasp now applies the Mark of Ash. The mark is triggered from an attack with your Ashen Blade.
     When triggered, the victim takes additional stamina and burn damage, and the mark is transferred to a nearby heathen.
@@ -36,7 +36,7 @@ knowledge-path-ash-s5-desc =
     setting them on fire and burning them.
     If they do not extinguish themselves, the beam will continue to another target.
 
-knowledge-path-ash-s6-name = Mask of Madness
+knowledge-path-ash-s6-name = Cracked Lantern
 knowledge-path-ash-s6-desc =
     The Nightwatcher was lost. That's what the Watch believed. Yet he walked the world, unnoticed by the masses.
 
@@ -67,3 +67,10 @@ knowledge-path-ash-s9-desc =
     Cascade, which causes a massive, growing ring of fire around you,
     and Oath of Flame, causing you to passively create a ring of flames as you walk.
     You will also become immune to flames, space, and similar environmental hazards.
+
+// Trauma heretic port
+knowledge-path-ash-armor-desc =
+    The Watch remain as they fell, crumbling away from sight.
+    Yet the winds blowing through the city call them back to service, dust kicked into the air, a drifting silhouette of the fallen.
+
+knowledge-path-ash-armor-name = Scorched Mantle

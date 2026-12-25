@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Common.Physics;
+using Content.Goobstation.Shared._Trauma.Physics.ComplexJoint;
 using Content.Goobstation.Shared.Medical;
 using Content.Goobstation.Shared.Medical.Components;
 using Content.Server.Body.Systems;

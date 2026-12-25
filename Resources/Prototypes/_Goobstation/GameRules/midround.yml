@@ -783,3 +783,41 @@
   - type: Tag
     tags:
     - MidroundAntag
+
+# Heretic port (Trauma-Station)
+- type: entity
+  parent: Heretic
+  id: HereticMidround
+  components:
+  - type: StationEvent
+    weight: 3
+    duration: null
+    minimumPlayers: 30
+    maxOccurrences: 1
+    chaos:
+      Hostile: 100
+      Medical: 100
+      Death: 100
+    eventType: HostilesSpawn
+  - type: GameRule
+    chaosScore: 400
+  - type: AntagSelection
+    selectionTime: PostPlayerSpawn
+    definitions:
+    - prefRoles: [ Heretic ]
+      min: 1
+      max: 2
+      playerRatio: 15
+      skills: # CorvaxGoob-Skills
+      - All
+      jobBlacklist: [ Chaplain ]
+      blacklist:
+        components:
+        - AntagImmune
+        - CommandStaff
+      startingGear: HereticMidround
+      mindRoles:
+      - MindRoleHeretic
+  - type: Tag
+    tags:
+    - MidroundAntag

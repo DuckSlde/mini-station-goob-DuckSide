@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: Tag
+  id: AnyGlassShard # Heretic rituals whitelist
+- type: Tag
+  id: Bonfire # Heretic: ashen ritual ingredient
+- type: Tag
+  id: CartridgeLionhunter # Used for lionhunter rifle ammo creation ritual blacklist
+- type: Tag
+  id: CircularSaw # Heretic: KnowledgeRitualHard
+- type: Tag
+  id: FleshWormSegment # used to prevent flesh heretic damaging/colliding with its worm tail
+- type: Tag
+  id: ForceHereticMinion # used by some heretic shitcode to force make spawned non-ghouls minions
+- type: Tag
+  id: GrenadeIgnoreCosmicField # Heretic: cosmic fields will not defuse this grenade
+- type: Tag
+  id: MansusGraspAction # Heretic: whitelist for ritual rune to recharge mansus grasp when standing on it
+- type: Tag
+  id: Rag # Heretic: ritual ingredients
+- type: Tag
+  id: RitualAscension # Heretic: rituals that get removed once you ascend or use feast of owls
+- type: Tag
+  id: RitualBladeBlade # Heretic: infuses blades with mansus grasp
+- type: Tag
+  id: RitualFeastOfOwls # Heretic: ritual that gets removed once you ascend or use feast of owls (TODO: just rename/use RitualAscension)
+- type: Tag
+  id: RitualImperfect # Heretic: ritual to increase the limit of with PriestFinalHymn or FleshPassive2
+- type: Tag
+  id: RitualKnowledge # Heretic: used to remove knowledge ritual after you use it
+- type: Tag
+  id: SharpMedal # Heretic - Sharp Medal item, used for blades boomerang throw logic
+- type: Tag
+  id: SpellIgnoreForestAdmonitions # Heretic: Action tag that prevents revealing forest admonitions cloak when used, normally it does reveal
+
+# Heretic port (Trauma-Station)
+- type: Tag
+  id: Directional # for directional walls and windows, checked by experimental syndicate teleporter and heretic arena

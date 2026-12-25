@@ -11,3 +11,5 @@ roles-antag-heretic-description = Найдите источники влияни
 roles-antag-hereticmidround-name = Еретик
 roles-antag-ghoul-name = Гуль
 roles-antag-ghoul-description = Помогите своему призывателю вознестись.
+
+roles-antag-arena-participant-description = Вы попали в ловушку на арене. Единственный выход — зарезать кого-то другого. Убейте своего пленителя или предайте друзей — выбор за вами.

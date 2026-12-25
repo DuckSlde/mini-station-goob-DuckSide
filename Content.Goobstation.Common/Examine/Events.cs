@@ -19,3 +19,15 @@ public sealed class ExamineCompletedEvent : EntityEventArgs
         IsSecondaryInfo = isSecondaryInfo;
     }
 }
+
+/// <summary>
+/// Raised directed on the examiner after an entity has been examined, can be used to change the resulting message.
+/// </summary>
+[ByRefEvent]
+public record struct UserExaminedEvent(FormattedMessage Message, EntityUid Examined);
+
+/// <summary>
+/// Raised directed on the viewer to override the name of an entity in examine.
+/// </summary>
+[ByRefEvent]
+public record struct GetExamineNameEvent(Entity<MetaDataComponent> Ent, string? Result = null);

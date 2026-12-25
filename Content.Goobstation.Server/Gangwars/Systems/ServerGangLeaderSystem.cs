@@ -1,8 +1,8 @@
 using Content.Goobstation.Server.Gangwars.Roles;
 using Content.Goobstation.Shared.Gangwars.Components;
 using Content.Goobstation.Shared.Gangwars.Events;
+using Content.Goobstation.Server._Trauma.Heretic.Components;
 using Content.Server.Antag;
-using Content.Server.Heretic.Components;
 using Content.Server.Revolutionary.Components;
 using Content.Server.Roles;
 using Content.Shared.Mind;

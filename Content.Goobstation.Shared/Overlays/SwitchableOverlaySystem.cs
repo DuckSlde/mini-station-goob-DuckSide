@@ -185,6 +185,18 @@ public abstract partial class SwitchableOverlaySystem<TComp, TEvent> : EntitySys
         args.Handled = true;
     }
 
+    /// <summary>
+    /// Trauma compat: enables or disables the overlay without playing a sound.
+    /// </summary>
+    public void SetEnabled(Entity<TComp?> ent, bool enabled)
+    {
+        if (!Resolve(ent, ref ent.Comp, false) || ent.Comp.IsActive == enabled)
+            return;
+
+        Toggle(ent.Owner, ent.Comp, enabled, false);
+        RaiseSwitchableOverlayToggledEvent(ent.Owner, ent.Owner, enabled);
+    }
+
     private void Toggle(EntityUid uid, TComp component, bool activate, bool playSound = true)
     {
         if (playSound && _net.IsClient && _timing.IsFirstTimePredicted)

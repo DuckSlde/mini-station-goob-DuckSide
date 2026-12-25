@@ -157,7 +157,7 @@ public sealed class PredictedProjectileSystem : EntitySystem
             return;
 
         // it's here so this check is only done once before possible hit
-        var attemptEv = new ProjectileReflectAttemptEvent(uid, component, false);
+        var attemptEv = new ProjectileReflectAttemptEvent(uid, component, false, target);
         RaiseLocalEvent(target, ref attemptEv);
         if (attemptEv.Cancelled)
         {

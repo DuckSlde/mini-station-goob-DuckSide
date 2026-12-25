@@ -836,3 +836,25 @@
 
 - type: Tag
   id: XenobioSlimeFavoriteFood
+
+# Heretic port (Trauma-Station)
+- type: Tag
+  id: AnchorHereticStructure
+- type: Tag
+  id: CodexCicatrix
+- type: Tag
+  id: EldritchFlask
+- type: Tag
+  id: GlovesLatex
+- type: Tag
+  id: GlovesNitrile
+- type: Tag
+  id: GoldBar
+- type: Tag
+  id: HereticBladeLock
+- type: Tag
+  id: RodMetal
+- type: Tag
+  id: SilverBar
+- type: Tag
+  id: WoodPlank

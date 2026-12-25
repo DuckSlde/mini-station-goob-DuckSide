@@ -136,6 +136,13 @@ public abstract partial class EntityCondition
     public bool Inverted;
 
     /// <summary>
+    /// Trauma: optional popup to show when this condition fails.
+    /// Only used by systems that check conditions one at a time, like combos.
+    /// </summary>
+    [DataField]
+    public LocId? FailMessage;
+
+    /// <summary>
     /// A basic description of this condition, which displays in the guidebook.
     /// </summary>
     public abstract string EntityConditionGuidebookText(IPrototypeManager prototype);

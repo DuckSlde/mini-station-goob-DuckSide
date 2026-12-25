@@ -170,13 +170,23 @@ public sealed partial class TemperatureSystem : SharedTemperatureSystem
         if (transform.MapUid == null)
             return;
 
+        var ev = new BeforeHeatExchangeEvent
+        {
+            Target = uid,
+            OurTemp = temperature.CurrentTemperature,
+            OtherTemp = args.GasMixture.Temperature
+        };
+        RaiseLocalEvent(uid, ref ev);
+        if (ev.Cancelled)
+            return;
+
         var temperatureDelta = args.GasMixture.Temperature - temperature.CurrentTemperature;
         var airHeatCapacity = _atmosphere.GetHeatCapacity(args.GasMixture, false);
         var heatCapacity = GetHeatCapacity(uid, temperature);
         // TODO ATMOS: This heat transfer formula is really really wrong, it needs to be pulled out. Pending on HeatContainers.
         var heat = temperatureDelta * (airHeatCapacity * heatCapacity /
                                        (airHeatCapacity + heatCapacity));
-        ChangeHeat(uid, heat * temperature.AtmosTemperatureTransferEfficiency, temperature: temperature);
+        ChangeHeat(uid, heat * temperature.AtmosTemperatureTransferEfficiency * ev.HeatTransferModifier, temperature: temperature);
     }
 
     private void OnInit(Entity<InternalTemperatureComponent> entity, ref MapInitEvent args)

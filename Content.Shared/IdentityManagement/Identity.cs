@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common.Examine;
 using Content.Shared.Ghost;
 using Content.Shared.IdentityManagement.Components;
 using Robust.Shared.Utility; // Goob
@@ -30,6 +31,14 @@ public static class Identity
         var meta = ent.GetComponent<MetaDataComponent>(uid);
         if (meta.EntityLifeStage <= EntityLifeStage.Initializing)
             return FormattedMessage.EscapeText(meta.EntityName); // Goob Sanitize Text
+
+        if (viewer is { } view)
+        {
+            var ev = new GetExamineNameEvent((uid, meta));
+            ent.EventBus.RaiseLocalEvent(view, ref ev);
+            if (ev.Result is { } str)
+                return FormattedMessage.EscapeText(str);
+        }
 
         var uidName = meta.EntityName;
 

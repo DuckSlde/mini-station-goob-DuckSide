@@ -20,7 +20,7 @@ using Content.Shared.Examine;
 using Content.Shared.Follower;
 using Content.Shared.Follower.Components;
 using Content.Shared.Ghost;
-using Content.Shared.Heretic;
+using Content.Goobstation.Shared._Trauma.Heretic.Components.Ghoul;
 using Content.Shared.Mind;
 using Content.Shared.Mindshield.Components;
 using Content.Shared.Mobs.Systems;

@@ -37,6 +37,7 @@ public sealed class ComponentTogglerSystem : EntitySystem
 
             component.Target = target;
 
+            EntityManager.RemoveComponents(target, component.DeactivateComponents); // Trauma port
             EntityManager.AddComponents(target, component.Components);
         }
         else
@@ -48,6 +49,7 @@ public sealed class ComponentTogglerSystem : EntitySystem
                 return;
 
             EntityManager.RemoveComponents(component.Target.Value, component.RemoveComponents ?? component.Components);
+            EntityManager.AddComponents(component.Target.Value, component.DeactivateComponents); // Trauma port
         }
     }
 }

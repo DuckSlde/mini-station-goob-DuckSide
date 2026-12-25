@@ -6,8 +6,9 @@ namespace Content.Shared.EntityEffects;
 /// <param name="Effect">The Effect</param>
 /// <param name="Scale">A strength scalar for the effect, defaults to 1 and typically only goes under for incomplete reactions.</param>
 /// <param name="User">The entity causing the effect.</param>
+/// <param name="Predicted">Whether this effect can be predicted or not. If only the server runs it, it can never be predicted.</param>
 [ByRefEvent, Access(typeof(SharedEntityEffectsSystem))]
-public readonly record struct EntityEffectEvent<T>(T Effect, float Scale, EntityUid? User) where T : EntityEffectBase<T>
+public readonly record struct EntityEffectEvent<T>(T Effect, float Scale, EntityUid? User, bool Predicted = true) where T : EntityEffectBase<T> // Trauma - added predicted
 {
     /// <summary>
     /// The Condition being raised in this event
@@ -24,4 +25,10 @@ public readonly record struct EntityEffectEvent<T>(T Effect, float Scale, Entity
     /// Used for admin logs and prediction purposes.
     /// </summary>
     public readonly EntityUid? User = User;
+
+    /// <summary>
+    /// Trauma - Whether this effect can be predicted or not.
+    /// If only the server runs it, it can never be predicted.
+    /// </summary>
+    public readonly bool Predicted = Predicted;
 }

@@ -157,6 +157,9 @@
   - type: Fiber
     fiberMaterial: fibers-latex
   - type: FingerprintMask
+  - type: Tag
+    tags:
+    - GlovesLatex # Trauma
 
 - type: entity
   parent: ClothingHandsButcherable
@@ -171,6 +174,9 @@
   - type: Fiber
     fiberMaterial: fibers-nitrile
   - type: FingerprintMask
+  - type: Tag
+    tags:
+    - GlovesNitrile # Trauma
 ####
 - type: entity
   parent: ClothingHandsButcherable

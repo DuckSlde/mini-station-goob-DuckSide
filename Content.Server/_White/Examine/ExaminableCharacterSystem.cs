@@ -4,7 +4,7 @@ using Content.Server.Chat.Managers;
 using Content.Shared.IdentityManagement;
 using Content.Goobstation.Common.Examine; // Goobstation Change
 using Content.Goobstation.Common.CCVar; // Goobstation Change
-using Content.Shared._Goobstation.Heretic.Components; // Goobstation Change
+using Content.Shared._Trauma.Heretic; // Goobstation Change
 using Content.Shared.Chat;
 using Content.Shared.Examine;
 using Content.Shared.Inventory;

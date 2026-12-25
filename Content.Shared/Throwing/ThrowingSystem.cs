@@ -232,8 +232,10 @@ public sealed class ThrowingSystem : EntitySystem
         var impulseVector = direction.Normalized() * throwSpeed * physics.Mass;
         _physics.ApplyLinearImpulse(uid, impulseVector, body: physics);
 
-        var thrownEvent = new ThrowEvent(user, uid);
+        var thrownEvent = new ThrownEvent(user, uid);
         RaiseLocalEvent(uid, ref thrownEvent, true);
+        var selfThrowEvent = new ThrowEvent(user, uid);
+        RaiseLocalEvent(uid, ref selfThrowEvent, true);
         if (user != null)
         {
             var throwEvent = new ThrowEvent(user, uid);

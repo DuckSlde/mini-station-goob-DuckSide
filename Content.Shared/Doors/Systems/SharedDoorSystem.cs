@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Shared._Trauma.Doors;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Administration.Logs;
@@ -372,6 +373,9 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (!SetState(uid, DoorState.Opening, door))
             return;
 
+        var openedEv = new DoorOpenedEvent(uid, user);
+        RaiseLocalEvent(uid, ref openedEv);
+
         if (predicted)
             Audio.PlayPredicted(door.OpenSound, uid, user, AudioParams.Default.WithVolume(-5));
         else if (_net.IsServer)
@@ -539,7 +543,9 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (!Resolve(uid, ref door))
             return;
 
-        if (!door.CanCrush)
+        var crushEv = new ShouldDoorCrushEvent(door.CanCrush, door.DoorStunTime);
+        RaiseLocalEvent(uid, ref crushEv);
+        if (!crushEv.ShouldCrush)
             return;
 
         // Find entities and apply curshing effects

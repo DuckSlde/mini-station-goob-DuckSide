@@ -89,7 +89,7 @@
           - type: Apprentice
           guidebookComponentName: reagent-comp-condition-wizard-or-apprentice
       - !type:CleanBloodstream
-        excluded: Mugwort
+        excluded: [Mugwort]
         cleanseRate: 6
         conditions:
         - !type:HasComponentCondition

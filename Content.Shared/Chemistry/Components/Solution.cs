@@ -85,6 +85,16 @@ namespace Content.Shared.Chemistry.Components
         /// </summary>
         [ViewVariables] private bool _heatCapacityDirty = true;
 
+        /// <summary>
+        ///     Set after changing the solution in a way the container doesn't notice, e.g. writing <see cref="Volume"/> directly.
+        /// </summary>
+        [ViewVariables(VVAccess.ReadWrite)]
+        public bool HeatCapacityDirty
+        {
+            get => _heatCapacityDirty;
+            set => _heatCapacityDirty = value;
+        }
+
         [ViewVariables(VVAccess.ReadWrite)]
         private int _heatCapacityUpdateCounter;
 

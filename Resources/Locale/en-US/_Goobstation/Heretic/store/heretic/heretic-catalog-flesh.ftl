@@ -16,9 +16,9 @@ knowledge-path-flesh-s2-desc =
     You are now able to consume raw flesh. Eating meat, organs and body parts will empower and heal you temporarily, the effect scales with your path stage.
     You also become immune to damage from poisons.
 
-knowledge-path-flesh-s3-name = Imperfect Ritual
+knowledge-path-flesh-s3-name = Mark of Flesh
 knowledge-path-flesh-s3-desc =
-    I found notes of a dark ritual, unfinished... yet still, I pushed forward.
+    That's when I saw them, the marked ones. They were out of reach. They screamed, and screamed.
 
     Allows you to transmute a corpse and a muzzle to create a Voiceless Dead.
     The corpse does not need to have a soul.
@@ -26,9 +26,9 @@ knowledge-path-flesh-s3-desc =
     Voiceless Dead are stronger than regular ones at using Bloody Blades.
     You can only create two at a time.
 
-knowledge-path-flesh-s4-name = Mark of Flesh
+knowledge-path-flesh-s4-name = Imperfect Ritual
 knowledge-path-flesh-s4-desc =
-    That's when I saw them, the marked ones. They were out of reach. They screamed, and screamed.
+    I found notes of a dark ritual, unfinished... yet still, I pushed forward.
 
     Your Mansus Grasp now applies the Mark of Flesh. The mark is triggered from an attack with your Bloody Blade.
     When triggered, the victim will split into flesh mimic that will attack them.
@@ -70,7 +70,15 @@ knowledge-path-flesh-s8-desc =
 knowledge-path-flesh-s9-name = Priest’s Final Hymn
 knowledge-path-flesh-s9-desc =
     The ascension ritual of the Path of Flesh. Bring 4 corpses to a transmutation rune to complete the ritual.
-    When completed, you will become even stronger from consuming flesh.
-    Additionally, upon taking damage, your body will split into flesh mimic. They will be given a Bloody Blade.
-    You can only sustain 10 flesh mimics at once, taking even more damage will instead heal existing mimics.
-    You will also become immune to extreme temperatures and pressure.
+    When completed, you gain the ability to shed your human form and become the Lord of the Night, a supremely powerful creature.
+    Just the act of transforming causes nearby heathens great fear and trauma.
+    While in the Lord of the Night form, you can consume arms to heal and regain segments.
+    Additionally, you can summon six more Ghouls and four more Voiceless Dead.
+    Your Knit Flesh spell can now heal your minions in an area around you when using it in hand, at an increased cooldown.
+
+// Trauma heretic port
+knowledge-path-flesh-armor-desc =
+    I tugged these wretched, slothing things about me, like one might a warm blanket.
+    With eyes-not-mine, they will witness. With teeth-not-mine, they will clench. With limbs-not-mine, they will break.
+
+knowledge-path-flesh-armor-name = Writhing Embrace

@@ -167,6 +167,11 @@ public sealed class CanSeeAttemptEvent : CancellableEntityEventArgs, IInventoryR
 public sealed class GetEyeProtectionEvent : EntityEventArgs, IInventoryRelayEvent
 {
     /// <summary>
+    /// The entity the protection is checked for.
+    /// </summary>
+    public EntityUid Target; // Trauma
+
+    /// <summary>
     ///     Time to subtract from any temporary blindness sources.
     /// </summary>
     public TimeSpan Protection;

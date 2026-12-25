@@ -22,3 +22,70 @@ void-ascend-end = The snowstorm begins to fade away...
 void-ascend-restart = The snowstorm suddenly appears again...
 
 ghoul-weapon-comp-examine = [color=red]This weapon seems extremely fragile. On further inspection it appears to be made of flesh and blood. It belongs to one of the creatures of the mansus and will disappear when the creature dies.[/color]
+
+// Trauma heretic port
+coin-flip-examine-message = Current side: [bold]{$side}[/bold]
+
+coin-flip-popup-message = {CAPITALIZE(THE($coin))} lands on {$side}
+
+eldritch-coin-side-blade = blade
+
+eldritch-coin-side-heretic = heretic
+
+eldritch-paper-examine-message = You can see a drawing of [color=cyan]{THE($item)}[/color] on the card.
+
+eldritch-paper-name-empty = eldritch card
+
+eldritch-paper-name-full = eldritch card ({$item})
+
+ghoul-unghoulify-message = {CAPITALIZE($ent)} has been freed from the chains of Mansus!
+
+heretic-clothing-component-equip = You can feel yourself unravelling while you equip the {$item}!
+
+heretic-clothing-component-wear = You can feel yourself unravelling while wearing the {$item}!
+
+heretic-passive-unlock =
+    {"["}bold]Tier {$tier} passive ability unlocked![/bold]
+    {$desc}
+
+heretic-sacraments-can-attack = You can now safely attack {$heretic}!
+
+injector-component-drain-mode-name = Drain
+
+lionhunter-rifle-aim-message = taking aim...
+
+lionhunter-rifle-examine-message =
+    Right click on a distant target in [color=red]Combat Mode[/color] to aim at them.
+    This fires an empowered homing projectile that can go through walls.
+    Only special hunter's ammunition has this effect.
+
+mawed-crucible-examine-anchored = You can [bold]unanchor and move[/bold] the crucible with a [bold]Codex Cicatrix[/bold] or [bold]Mansus Grasp[/bold].
+
+mawed-crucible-examine-can-refill-flask = You can refill an eldritch flask with this.
+
+mawed-crucible-examine-full = Crucible is bubbling to the brim with viscous liquid, and is ready to use.
+
+mawed-crucible-examine-not-full =
+    Crucible requires [bold]{$to-fill}[/bold] more { $to-fill ->
+        [1] organ or bodypart
+        *[other] organs or bodyparts
+    }
+
+mawed-crucible-examine-unanchored =
+    You can [bold]anchor in place[/bold] the crucible with a [bold]Codex Cicatrix[/bold] or [bold]Mansus Grasp[/bold].
+    Otherwise it wouldn't function.
+
+mawed-crucible-flask-full-message = flask is full!
+
+mawed-crucible-full-message = crucible full!
+
+mawed-crucible-not-enough-fuel-message = not enough fuel!
+
+mirror-maid-examine-message-maid = {$user}'s gaze pierces your every being!
+
+mirror-maid-examine-message-user = {$ent} seems to fade in and out slightly.
+
+species-name-shattered = shattered risen
+
+// Trauma heretic port
+ui-options-special-volume = Special volume:

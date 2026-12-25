@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Heretic port (Trauma-Station). Trauma also adds DespawningDecalSpawner here so the splatters
+# disappear on their own; that system is not ported and the decals are simply cleanable.
+- type: entity
+  parent: DecalSpawnerBase
+  id: DecalSpawnerSplatterCleanableBase
+  abstract: true
+  components:
+  - type: RandomDecalSpawner
+    zIndex: 5
+    color: '#800000'
+    cleanable: true
+    deleteSpawnerAfterSpawn: true
+
+- type: entity
+  parent: DecalSpawnerSplatterCleanableBase
+  id: DecalSpawnerBloodSplattersTrauma
+  suffix: Blood Splatters
+  components:
+  - type: RandomDecalSpawner
+    decals:
+    - splatter
+    - bloodSplatter1
+    - bloodSplatter2
+    - bloodSplatter3
+    - bloodSplatter4
+    - bloodSplatter5
+    - bloodSplatter6
+    - bloodFloor1
+    - bloodFloor2
+    - bloodFloor3
+    - bloodFloor4
+    - bloodFloor5
+    - bloodFloor6
+    - bloodFloor7
+    radius: 1
+    randomRotation: true
+    maxDecals: 1
+    prob: 1

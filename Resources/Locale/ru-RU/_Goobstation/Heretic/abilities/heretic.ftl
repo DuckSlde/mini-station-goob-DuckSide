@@ -92,3 +92,39 @@ heretic-speech-ice-spear = Р'ССВ'Т Л'ДА!
 heretic-speech-shapeshft = Р'ВОК
 
 heretic-ability-lose-focus-shadow-cloak = Потеряв фокус, вы выходите из тени!
+
+heretic-ability-fail-arena-nearby = Рядом есть другая арена!
+
+heretic-ability-fail-cant-see = Целевое место назначения не видно!
+
+heretic-ability-fail-mirror-jaunt-no-mirrors = Рядом нет отражающих поверхностей!
+
+heretic-ability-fail-not-enough-space = Недостаточно места для произнесения этого заклинания!
+
+heretic-ability-fail-other-minds-nearby = Рядом чужой разум!
+
+heretic-ability-fail-space-phase-not-space = Вы должны находиться в космосе или на открытой местности с низким давлением!
+
+heretic-ability-fail-too-close = Цель слишком близко!
+
+heretic-ability-lose-focus-last-refuge = Без фокуса ваше убежище слабеет и рассеивается!
+
+heretic-ability-lose-focus-pale-cloak = Теряя концентрацию, вы выпадаете из света!
+
+heretic-aura-message = Вам больше не скрыть, кем вы являетесь на самом деле. Через 1 минуту у вас появится аура, выдающая в вас еретика.
+
+heretic-aura-message-immediate = Вам больше не скрыть, кем вы являетесь на самом деле. Теперь у вас есть аура, выдающая в вас еретика.
+
+heretic-blade-break-ability-lost-message = Вы обрели много силы: Мансус больше не позволит вам ломать свои клинки.
+
+heretic-blade-break-fail-message = Вы больше не можете ломать клинки!
+
+heretic-blade-break-spell-recharge-message = Вы успешно перезарядили способность "{$spell}"!
+
+heretic-last-refuge-examine-message = [color=purple]{CAPITALIZE(SUBJECT($target))} окутывает нечестивая дымка![/color]
+
+heretic-lock-unlocked = разблокировано!
+
+heretic-speech-blade-domain-expansion = Р'СШ'Р'Н' ГР'Н'Ц!
+
+heretic-speech-blade-sacraments = КР'Й 'Б'ССМ'РТ'Я!

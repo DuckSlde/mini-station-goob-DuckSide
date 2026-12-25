@@ -119,7 +119,7 @@ public abstract partial class SharedBoostedImmunitySystem : EntitySystem
         }
 
         if (ent.Comp.CleanseChemicals)
-            _bloodSys.FlushChemicals(ent.Owner, ent.Comp.CleanseChemicalsAmount, null);
+            _bloodSys.FlushChemicals(ent.Owner, ent.Comp.CleanseChemicalsAmount);
 
         HealDamage(ent);
     }

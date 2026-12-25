@@ -6,11 +6,11 @@ using Content.Goobstation.Shared.Bible;
 using Content.Goobstation.Shared.Devil;
 using Content.Goobstation.Shared.Religion.Nullrod;
 using Content.Goobstation.Shared.Shadowling.Components;
-using Content.Server.Heretic.EntitySystems;
 using Content.Shared._DV.CosmicCult.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared.Damage;
-using Content.Shared.Heretic;
+using Content.Goobstation.Shared._Trauma.Heretic.Components;
+using Content.Goobstation.Shared._Trauma.Heretic.Rituals;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Robust.Shared.Physics.Events;
@@ -40,7 +40,6 @@ public sealed partial class WeakToHolySystem : EntitySystem
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private WoundSystem _wound = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
-    [Dependency] private HereticSystem _heretic = default!;
 
 
     public override void Initialize()
@@ -148,7 +147,10 @@ public sealed partial class WeakToHolySystem : EntitySystem
             return;
         }
 
-        if (_heretic.TryGetHereticComponent(uid, out var heretic, out _) && heretic.Ascended)
+        // Heretics, ghouls and other followers decide for themselves whether holy affects them.
+        var holyEv = new UserShouldTakeHolyEvent(uid);
+        RaiseLocalEvent(uid, ref holyEv);
+        if (holyEv.ShouldTakeHoly)
         {
             args.ShouldTakeHoly = true;
             return;

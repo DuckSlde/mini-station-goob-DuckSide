@@ -22,3 +22,17 @@
   setPreference: false
   objective: roles-antag-ghoul-description
   guides: [ Heretics ]
+
+- type: antag
+  id: ArenaParticipant
+  name: roles-antag-arena-participant-name
+  antagonist: true
+  setPreference: false
+  objective: roles-antag-arena-participant-description
+  guides: [ Heretics ]
+
+- type: startingGear
+  id: HereticMidround
+  storage:
+    back:
+    - InkOfImaginination # TODO: just give the knowledge directly holy shit

@@ -73,7 +73,7 @@
     selectedMode: FullAuto
     availableModes:
     - FullAuto
-  - type: ContinuousBeamGun
+  - type: GunContinuousBeam
   - type: ContinuousBeam
     offset: 0.5
     range: 20

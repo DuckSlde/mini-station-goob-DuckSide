@@ -15,17 +15,17 @@ knowledge-path-void-s2-desc =
     Your Mansus Grasp will temporarily mute and chill the victim.
     You become immune to cold temperatures.
 
-knowledge-path-void-s3-name = Void Phase
+knowledge-path-void-s3-name = Mark of Void
 knowledge-path-void-s3-desc =
-    The entity calls themself the Aristocrat. They effortlessly walk through air like nothing - leaving a harsh, cold breeze in their wake.
-    They disappear, and I am left in the blizzard.
+    A gust of wind? A shimmer in the air? The presence is overwhelming, my senses began to betray me. My mind is my own enemy.
 
     Grants you Void Phase, a long range targeted teleport spell.
     Additionally causes damage to heathens around your original and target destination.
 
-knowledge-path-void-s4-name = Mark of Void
+knowledge-path-void-s4-name = Void Phase
 knowledge-path-void-s4-desc =
-    A gust of wind? A shimmer in the air? The presence is overwhelming, my senses began to betray me. My mind is my own enemy.
+    The entity calls themself the Aristocrat. They effortlessly walk through air like nothing - leaving a harsh, cold breeze in their wake.
+    They disappear, and I am left in the blizzard.
 
     Your Mansus Grasp now applies the Mark of Void. The mark is triggered from an attack with your Void Blade.
     When triggered, gives the victim the Curse of Void, which will mute and slowly freeze them to death.
@@ -66,8 +66,18 @@ knowledge-path-void-s9-desc =
     The ascension ritual of the Path of Void.
     Bring 3 corpses to a transmutation rune in sub-zero temperatures to complete the ritual.
     When completed, grants you Aristocrat's Blessing.
-    A snowstorm is summoned, everything around you will be turned into snow and the air will constantly be frozen. Those nearby will be silenced and frozen even quicker.
+    A snowstorm is summoned, everything around you will be turned into snow and the air will constantly be frozen.
     Lights will shatter when nearby.
-    Lasers will pass through you and bullets will be slowed down at your presense and will avoid hitting you, the effect is greater if you are either walking or lying down.
-    Water, ice and slippery surfaces no slip you.
-    You will also become immune to flames, space, and similar environmental hazards. You gain total freedom of movement in zero-gravity.
+    Water, ice and slippery surfaces no longer slip you.
+    You will also become immune to flames, space, and similar environmental hazards.
+    You now waltz in the air, ignoring gravitation and moving at increased speed.
+    Void Conduit charge condition is removed and your other void spells have their cooldowns halved.
+
+// Trauma heretic port
+knowledge-path-void-armor-desc =
+    Stepping through the cold air, I am shocked by a new sensation.
+    Thousands of almost imperceivable threads cling to my form.
+    I am left adrift with every step.
+    Even as I hear the crunch of snow as I plant my foot to the ground, I feel nothing.
+
+knowledge-path-void-armor-name = Hollow Weave

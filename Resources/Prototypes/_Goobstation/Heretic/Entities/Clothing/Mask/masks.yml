@@ -7,6 +7,15 @@
   description: A mask created from suffering. When you look into its eyes, it looks back.
   components:
   - type: UnholyItem
+  - type: FaceHuggerBlocker
+  - type: NightVision
+    action: ActionToggleAbyssalMask
+    prioritized: false
+    enabled: false
+    relayOverlay: true
+    overlayColor: "#FFFFFF33"
+    noiseAmount: 1
+    noiseMultiplier: 2
   - type: MadnessMask
   - type: Sprite
     sprite: _Goobstation/Heretic/mad_mask.rsi
@@ -14,16 +23,12 @@
     sprite: _Goobstation/Heretic/mad_mask.rsi
   - type: BreathMask
   - type: IdentityBlocker
-  - type: Armor
-    coverage:
-    - Head
-    modifiers:
-      coefficients:
-        Holy: 1.25
   - type: Tag
     tags:
     - Mask
     - WhitelistChameleon
+    - HereticItem
+    - FlashIgnoreResistances
   - type: HideLayerClothing
     slots:
     - Snout

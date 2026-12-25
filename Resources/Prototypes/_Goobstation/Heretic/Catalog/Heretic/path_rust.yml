@@ -7,10 +7,9 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_rust.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - BlacksmithTale
+    knowledge: BlacksmithTale
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathRust
   conditions:
@@ -35,10 +34,9 @@
   icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - GraspOfRust
+    knowledge: GraspOfRust
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathRust
   conditions:
@@ -53,13 +51,12 @@
   id: HereticRustPath3
   name: knowledge-path-rust-s3-name
   description: knowledge-path-rust-s3-desc
-  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: aggressive_spread }
+  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - AggressiveSpread
+    knowledge: MarkOfRust
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathRust
   conditions:
@@ -74,11 +71,10 @@
   id: HereticRustPath4
   name: knowledge-path-rust-s4-name
   description: knowledge-path-rust-s4-desc
-  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
+  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: aggressive_spread }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MarkOfRust
+    knowledge: AggressiveSpread
   cost:
     KnowledgePoint: 2
   categories:
@@ -98,8 +94,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: construction }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - RustConstruction
+    knowledge: RustConstruction
   cost:
     KnowledgePoint: 2
   categories:
@@ -113,16 +108,35 @@
     - Rust
 
 - type: listing
+  id: HereticRustArmor
+  name: knowledge-path-rust-armor-name
+  description: knowledge-path-rust-armor-desc
+  icon: { sprite: _Goobstation/Heretic/Clothing/OuterClothing/rust_armor.rsi, state: icon }
+  raiseProductEventOnMind: true
+  productEvent: !type:EventHereticAddKnowledge
+    knowledge: ArmorRust
+  cost:
+    KnowledgePoint: 1
+  categories:
+  - HereticPathSpecial
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 5
+    whitelist:
+    - Rust
+
+- type: listing
   id: HereticRustPath6
   name: knowledge-path-rust-s6-name
   description: knowledge-path-rust-s6-desc
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: entropic_plume }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - EntropicPlume
+    knowledge: EntropicPlume
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 2
   categories:
   - HereticPathRust
   conditions:
@@ -140,8 +154,7 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_rust.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ToxicBlade
+    knowledge: ToxicBlade
   cost:
     KnowledgePoint: 2
   categories:
@@ -161,10 +174,9 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: rust_charge }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - RustCharge
+    knowledge: RustCharge
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 2
   categories:
   - HereticPathRust
   conditions:
@@ -182,10 +194,9 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: ascension_rust }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - AscensionRust
+    knowledge: AscensionRust
   cost:
-    KnowledgePoint: 3
+    KnowledgePoint: 2
   categories:
   - HereticPathRust
   conditions:

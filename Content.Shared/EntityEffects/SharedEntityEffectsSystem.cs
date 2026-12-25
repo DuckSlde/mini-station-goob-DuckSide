@@ -5,7 +5,6 @@ using Content.Shared.Chemistry.Reaction;
 using Content.Shared.EntityConditions;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.EntityEffects;
@@ -25,6 +24,12 @@ public sealed partial class SharedEntityEffectsSystem : EntitySystem, IEntityEff
     public override void Initialize()
     {
         SubscribeLocalEvent<ReactiveComponent, ReactionEntityEvent>(OnReactive);
+        SubscribeLocalEvent<EntityEffectOnMapInitComponent, MapInitEvent>(OnMapInit); // Trauma
+    }
+
+    private void OnMapInit(Entity<EntityEffectOnMapInitComponent> entity, ref MapInitEvent args)
+    {
+        ApplyEffects(entity, entity.Comp.Effects);
     }
 
     private void OnReactive(Entity<ReactiveComponent> entity, ref ReactionEntityEvent args)
@@ -62,25 +67,46 @@ public sealed partial class SharedEntityEffectsSystem : EntitySystem, IEntityEff
     }
 
     /// <inheritdoc cref="ApplyEffects(EntityUid,EntityEffect[],float,EntityUid?)"/>
-    public void ApplyEffects(EntityUid target, EntityEffect[] effects, FixedPoint2 scale, EntityUid? user = null)
+    public void ApplyEffects(EntityUid target, EntityEffect[] effects, FixedPoint2 scale, EntityUid? user = null,
+        bool predicted = true) // Trauma
     {
-        ApplyEffects(target, effects, scale.Float());
+        ApplyEffects(target, effects, scale.Float(),
+            user: user, predicted: predicted); // Trauma
     }
 
     /// <summary>
-    /// Applies a list of entity effects to a target entity.
+    /// Applies a list of entity effects to a target entity. Returns true if at least one succeeded.
     /// </summary>
     /// <param name="target">Entity being targeted by the effects</param>
     /// <param name="effects">Effects we're applying to the entity</param>
     /// <param name="scale">Optional scale multiplier for the effects</param>
     /// <param name="user">The entity causing the effect.</param>
-    public void ApplyEffects(EntityUid target, EntityEffect[] effects, float scale = 1f, EntityUid? user = null)
+    public bool TryApplyEffects(EntityUid target, EntityEffect[] effects, float scale = 1f, EntityUid? user = null,
+        bool predicted = true) // Trauma
     {
-        // do all effects, if conditions apply
+        var success = false;
+
         foreach (var effect in effects)
         {
-            TryApplyEffect(target, effect, scale, user);
+            success |= TryApplyEffect(target, effect, scale, user,
+                predicted: predicted); // Trauma
         }
+
+        return success;
+    }
+
+    /// <summary>
+    /// Applies a list of entity effects to a target entity. Works using <see cref="TryApplyEffects"/>
+    /// </summary>
+    /// <param name="target">Entity being targeted by the effects</param>
+    /// <param name="effects">Effects we're applying to the entity</param>
+    /// <param name="scale">Optional scale multiplier for the effects</param>
+    /// <param name="user">The entity causing the effect.</param>
+    public void ApplyEffects(EntityUid target, EntityEffect[] effects, float scale = 1f, EntityUid? user = null,
+        bool predicted = true) // Trauma
+    {
+        TryApplyEffects(target, effects, scale, user,
+            predicted: predicted); // Trauma
     }
 
     /// <summary>
@@ -91,25 +117,23 @@ public sealed partial class SharedEntityEffectsSystem : EntitySystem, IEntityEff
     /// <param name="scale">Optional scale multiplier for the effect.</param>
     /// <param name="user">The entity causing the effect.</param>
     /// <returns>True if all conditions pass!</returns>
-    public bool TryApplyEffect(EntityUid target, EntityEffect effect, float scale = 1f, EntityUid? user = null)
+    public bool TryApplyEffect(EntityUid target, EntityEffect effect, float scale = 1f, EntityUid? user = null,
+        bool predicted = true) // Trauma
     {
         if (scale < effect.MinScale)
             return false;
 
-        // TODO: Replace with proper random prediciton when it exists.
-        if (effect.Probability <= 1f)
-        {
-            var seed = SharedRandomExtensions.HashCodeCombine((int)_timing.CurTick.Value, GetNetEntity(target).Id, 0);
-            var rand = new System.Random(seed);
-            if (!rand.Prob(effect.Probability))
-                return false;
-        }
-
-        // See if conditions apply
-        if (!_condition.TryConditions(target, effect.Conditions))
+        // Trauma - multiply by scale if ScaleProbability is true
+        var prob = effect.Probability * (effect.ScaleProbability ? scale : 1f);
+        if (prob <= 1f && !SharedRandomExtensions.PredictedProb(_timing, prob, GetNetEntity(target), GetNetEntity(user)))
             return false;
 
-        ApplyEffect(target, effect, scale, user);
+        // See if conditions apply
+        if (!_condition.TryConditions(target, effect.Conditions, sourceEnt: user)) // Trauma - pass user
+            return false;
+
+        ApplyEffect(target, effect, scale, user,
+            predicted: predicted); // Trauma
         return true;
     }
 
@@ -121,7 +145,8 @@ public sealed partial class SharedEntityEffectsSystem : EntitySystem, IEntityEff
     /// <param name="effect">Effect we're applying</param>
     /// <param name="scale">Optional scale multiplier for the effect.</param>
     /// <param name="user">The entity causing the effect.</param>
-    public void ApplyEffect(EntityUid target, EntityEffect effect, float scale = 1f, EntityUid? user = null)
+    public void ApplyEffect(EntityUid target, EntityEffect effect, float scale = 1f, EntityUid? user = null,
+        bool predicted = true) // Trauma
     {
         // Clamp the scale if the effect doesn't allow scaling.
         if (!effect.Scaling)
@@ -139,15 +164,17 @@ public sealed partial class SharedEntityEffectsSystem : EntitySystem, IEntityEff
             );
         }
 
-        effect.RaiseEvent(target, this, scale, user);
+        effect.RaiseEvent(target, this, scale, user,
+            predicted: predicted); // Trauma
     }
 
     /// <summary>
     /// Raises an effect to an entity. You should not be calling this unless you know what you're doing.
     /// </summary>
-    public void RaiseEffectEvent<T>(EntityUid target, T effect, float scale, EntityUid? user) where T : EntityEffectBase<T>
+    public void RaiseEffectEvent<T>(EntityUid target, T effect, float scale, EntityUid? user, bool predicted = true) where T : EntityEffectBase<T> // Trauma - added predicted
     {
-        var effectEv = new EntityEffectEvent<T>(effect, scale, user);
+        var effectEv = new EntityEffectEvent<T>(effect, scale, user,
+            predicted); // Trauma
         RaiseLocalEvent(target, ref effectEv);
     }
 }
@@ -173,5 +200,5 @@ public abstract partial class EntityEffectSystem<T, TEffect> : EntitySystem wher
 /// </summary>
 public interface IEntityEffectRaiser
 {
-    void RaiseEffectEvent<T>(EntityUid target, T effect, float scale, EntityUid? user) where T : EntityEffectBase<T>;
+    void RaiseEffectEvent<T>(EntityUid target, T effect, float scale, EntityUid? user, bool predicted = true) where T : EntityEffectBase<T>; // Trauma - added predicted
 }

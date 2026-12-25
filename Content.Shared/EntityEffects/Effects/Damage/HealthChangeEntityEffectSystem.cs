@@ -1,4 +1,5 @@
-﻿using Content.Shared.Damage;
+using Content.Shared._Trauma.Damage;
+using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
@@ -33,6 +34,10 @@ public sealed partial class HealthChangeEntityEffectSystem : EntityEffectSystem<
             damageSpec *= scaleTemp.GetEfficiencyMultiplier(temp.CurrentTemperature, args.Scale, false);
         }
         // </Woundmed>
+
+        var healthEv = new OnHealthChangeEvent(damageSpec);
+        RaiseLocalEvent(entity, ref healthEv);
+        damageSpec = healthEv.Damage;
 
         _damageable.TryChangeDamage(
                 entity.AsNullable(),

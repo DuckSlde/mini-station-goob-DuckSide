@@ -8,7 +8,7 @@ using Content.Server.WhiteDream.BloodCult.Runes.Apocalypse;
 using Content.Server.WhiteDream.BloodCult.Runes.Rending;
 using Content.Shared._DV.CosmicCult.Components;
 using Content.Shared._Mini.Pinpointer;
-using Content.Shared.Heretic;
+using Content.Goobstation.Shared._Trauma.Heretic.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Pinpointer;
 using Content.Shared.Popups;

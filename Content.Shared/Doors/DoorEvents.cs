@@ -84,6 +84,10 @@ namespace Content.Shared.Doors
     /// </remarks>
     public sealed class BeforeDoorAutoCloseEvent : CancellableEntityEventArgs
     {
+        /// <summary>
+        /// Multiplier for the auto close delay.
+        /// </summary>
+        public float Modifier = 1f; // Trauma
     }
 
 

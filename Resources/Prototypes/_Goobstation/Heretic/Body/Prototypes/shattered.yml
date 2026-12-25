@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Mini port of Trauma's Shattered risen. Trauma builds the body from organs (a torso organ carrying
+# everything, plus a brain); ours uses the regular species layout: no groin, the chest carries the legs.
+
+- type: body
+  id: Shattered
+  name: "shattered"
+  root: chest
+  slots:
+    head:
+      part: HeadShattered
+      connections:
+      - chest
+      organs:
+        brain: OrganHumanBrain
+    chest:
+      part: ChestShattered
+      connections:
+      - right arm
+      - left arm
+      - right leg
+      - left leg
+      - head # Shitmed
+    right arm:
+      part: RightArmShattered
+      connections:
+      - right hand
+    left arm:
+      part: LeftArmShattered
+      connections:
+      - left hand
+    right hand:
+      part: RightHandShattered
+    left hand:
+      part: LeftHandShattered
+    right leg:
+      part: RightLegShattered
+      connections:
+      - right foot
+    left leg:
+      part: LeftLegShattered
+      connections:
+      - left foot
+    right foot:
+      part: RightFootShattered
+    left foot:
+      part: LeftFootShattered

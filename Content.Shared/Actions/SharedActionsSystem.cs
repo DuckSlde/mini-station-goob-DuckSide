@@ -11,7 +11,6 @@ using Content.Shared.Database;
 using Content.Shared.Ghost;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands;
-using Content.Shared.Heretic;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mind;
@@ -382,6 +381,10 @@ public abstract partial class SharedActionsSystem : EntitySystem
             return;
         }
 
+        // Trauma: an action that can also be used without a target skips its validation
+        if (!ShouldValidateTargetAction(ent))
+            return;
+
         if (args.Input.EntityTarget is not {} netTarget)
         {
             args.Invalid = true;
@@ -419,12 +422,16 @@ public abstract partial class SharedActionsSystem : EntitySystem
 
     private void OnWorldValidate(Entity<WorldTargetActionComponent> ent, ref ActionValidateEvent args)
     {
+        // Trauma: an action that can also be used without a target skips its validation
+        if (!ShouldValidateTargetAction(ent))
+            return;
+
         var user = args.User;
         var provider = args.Provider;
 
         if (args.Input.EntityCoordinatesTarget is not { } netTarget)
         {
-            args.Invalid |= !Fallback(); // Goob edit
+            args.Invalid = true;
             return;
         }
 
@@ -442,7 +449,7 @@ public abstract partial class SharedActionsSystem : EntitySystem
 
         if (!ValidateWorldTarget(user, target, ent))
         {
-            Fallback(); // Goobstation
+            args.Invalid = true;
             return;
         }
 
@@ -452,7 +459,7 @@ public abstract partial class SharedActionsSystem : EntitySystem
             !TryComp<EntityTargetActionComponent>(ent, out var entTarget) ||
             !ValidateEntityTarget(user, targetEntity.Value, (ent, entTarget))))
         {
-            args.Invalid |= !Fallback(); // Goob edit
+            args.Invalid = true;
             return;
         }
 
@@ -464,24 +471,6 @@ public abstract partial class SharedActionsSystem : EntitySystem
             ev.Target = target;
             ev.Entity = targetEntity;
         }
-
-        // Goobtation start
-        return;
-
-        bool Fallback()
-        {
-            if (ent.Comp.Event is not InstantWorldTargetActionEvent instantWorldEv)
-                return false;
-
-            instantWorldEv.Target = EntityCoordinates.Invalid;
-            instantWorldEv.Entity = null;
-
-            _adminLogger.Add(LogType.Action,
-                $"{ToPrettyString(user):user} is performing the {Name(ent):action} action provided by {ToPrettyString(provider):provider}.");
-
-            return true;
-        }
-        // Goobstation end
     }
 
     public bool ValidateEntityTarget(EntityUid user, EntityUid target, Entity<EntityTargetActionComponent> ent)

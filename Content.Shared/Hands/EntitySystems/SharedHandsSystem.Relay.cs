@@ -11,7 +11,7 @@ using Content.Shared.Wieldable;
 // Goobstation using
 using Content.Shared._Shitmed.Surgery;
 using Content.Shared.Cuffs;
-using Content.Shared.Heretic;
+using Content.Shared._Trauma.Heretic;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Overlays;
 

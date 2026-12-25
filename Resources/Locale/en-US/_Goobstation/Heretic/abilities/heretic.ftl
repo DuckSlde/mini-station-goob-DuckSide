@@ -90,3 +90,40 @@ heretic-speech-realignment = R'S'T!
 heretic-speech-fuckoff = F'K 'FF!!
 heretic-speech-ice-spear = D'WN 'F TH'CE!
 heretic-speech-shapeshft = SH'PE
+
+// Trauma heretic port
+heretic-ability-fail-arena-nearby = Other arena nearby!
+
+heretic-ability-fail-cant-see = Target destination is not visible!
+
+heretic-ability-fail-mirror-jaunt-no-mirrors = There are no reflective surfaces nearby!
+
+heretic-ability-fail-not-enough-space = Not enough space to cast this spell!
+
+heretic-ability-fail-other-minds-nearby = Other minds nearby!
+
+heretic-ability-fail-space-phase-not-space = You must stand in space, or an outdoor area with low pressure!
+
+heretic-ability-fail-too-close = Target is too close!
+
+heretic-ability-lose-focus-last-refuge = Without a focus, your refuge weakens and dissipates!
+
+heretic-ability-lose-focus-pale-cloak = As you lose your focus, you are pulled out of the light!
+
+heretic-aura-message = You can no longer hide what you truly are. After 1 minute you will get an aura that reveals you as heretic.
+
+heretic-aura-message-immediate = You can no longer hide what you truly are. You now have aura that reveals you as heretic.
+
+heretic-blade-break-ability-lost-message = You have gained a lot of power, the mansus will no longer allow you to break your blades.
+
+heretic-blade-break-fail-message = You cannot break blades anymore!
+
+heretic-blade-break-spell-recharge-message = You have successfully recharged your {$spell} ability!
+
+heretic-last-refuge-examine-message = [color=purple]{CAPITALIZE(SUBJECT($target))} is enveloped in an unholy haze![/color]
+
+heretic-lock-unlocked = unlocked!
+
+heretic-speech-blade-domain-expansion = D'M'N XP'NS'N!
+
+heretic-speech-blade-sacraments = 'DG' 'F IMM'RT'L'T'!

@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Mini port of Trauma's "Lord of the Night" stomach: Trauma references a separate solution prototype
+# (SolutionStomachHeretic) through SolutionManager; ours declares the solution right on the organ.
+
+- type: entity
+  parent: OrganAnimalStomach
+  id: OrganHereticFleshAscendStomach
+  name: stomach
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Metabolizer
+    solutionOnBody: false
+    metabolizerTypes: [ Vox ]
+    maxReagents: 6
+    stages: [ Digestion, Bloodstream, Metabolites ]
+  - type: SolutionContainerManager
+    solutions:
+      stomach:
+        maxVol: 1984
+
+# the Animal body layout with the heretic stomach in place of the regular one
+- type: body
+  id: HereticFleshAscend
+  name: "lord of the night"
+  root: chest
+  slots:
+    chest:
+      part: ChestAnimal
+      connections:
+      - groin
+      organs:
+        lungs: OrganAnimalLungs
+        heart: OrganAnimalHeart
+    groin:
+      part: GroinAnimal
+      connections:
+      - legs
+      organs:
+        stomach: OrganHereticFleshAscendStomach
+        liver: OrganAnimalLiver
+        kidneys: OrganAnimalKidneys
+    legs:
+      part: LegsAnimal
+      connections:
+      - feet
+    feet:
+      part: FeetAnimal

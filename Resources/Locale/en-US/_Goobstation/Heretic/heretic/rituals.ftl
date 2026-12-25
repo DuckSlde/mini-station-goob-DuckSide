@@ -36,8 +36,8 @@ heretic-ritual-fail-sacrifice-ineligible = The rune refuses to accept this sacri
 heretic-ritual-fail-reagentpuddle = There is no {$reagentname} present.
 heretic-ritual-fail-temperature-hot = It is too hot here.
 heretic-ritual-fail-temperature-cold = It is not cold enough here.
-heretic-ritual-fail-sacrifice-ash = There's either not enough of them dead, or burning.
-heretic-ritual-fail-sacrifice-blade = Some of them are still having a head on their shoulders.
+heretic-ritual-fail-sacrifice-ash = Not enough burning corpses.
+heretic-ritual-fail-sacrifice-blade = Not enough headless corpses.
 heretic-ritual-fail-sacrifice-rust = Not enough rotting or silicon corpses.
 heretic-ritual-fail-sacrifice-cosmos = Not enough star marked corpses.
 heretic-ritual-fail-limit = You have reached a limit of items that this ritual provides.
@@ -73,3 +73,18 @@ heretic-ritual-flesh-ascend = Priest's Final Hymn
 ## void path
 heretic-ritual-void-blade = Glimmer of Winter
 heretic-ritual-void-ascend = Waltz at the End of Time
+
+// Trauma heretic port
+heretic-ritual-fail-ghoul-limit = At ghoul limit!
+
+heretic-ritual-fail-ghoulify = There is no corpse to ghoulify.
+
+heretic-ritual-fail-no-id-card = Ritual requires ID card.
+
+heretic-ritual-fail-sacrifice-lock = Not enough heartless corpses.
+
+heretic-ritual-fail-sacrifice-not-enough = There is not enough corpses.
+
+heretic-ritual-knowledge-items = Required items for ritual of knowledge: {$itemlist}
+
+heretic-ritual-none = None

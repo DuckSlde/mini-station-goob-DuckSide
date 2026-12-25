@@ -60,11 +60,21 @@ namespace Content.Shared.Weapons.Melee.Events
     }
 
     // Goobstation start
-    public sealed class BeforeHarmfulActionEvent(EntityUid user, HarmfulActionType type) : CancellableEntityEventArgs
+    /// <summary>
+    /// Raised on the target before something harmful (hit, disarm, grab) is done to it.
+    /// Relayed through the target's inventory.
+    /// </summary>
+    [ByRefEvent]
+    public record struct BeforeHarmfulActionEvent(
+        EntityUid User,
+        EntityUid Target,
+        HarmfulActionType Type,
+        EntityUid? Used = null,
+        bool CanRiposte = true,
+        bool Cancelled = false)
+        : IInventoryRelayEvent
     {
-        public EntityUid User { get; private set; } = user;
-
-        public HarmfulActionType Type { get; private set; } = type;
+        public SlotFlags TargetSlots => SlotFlags.WITHOUT_POCKET;
     }
 
     public enum HarmfulActionType : byte

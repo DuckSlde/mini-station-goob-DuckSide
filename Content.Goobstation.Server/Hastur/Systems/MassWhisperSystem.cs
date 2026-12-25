@@ -1,7 +1,7 @@
 using Content.Goobstation.Shared.Hastur.Components;
 using Content.Goobstation.Shared.Hastur.Events;
+using Content.Goobstation.Shared._Trauma.Heretic.Components.PathSpecific.Rust;
 using Content.Server.Chat.Systems;
-using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.Mobs.Components;

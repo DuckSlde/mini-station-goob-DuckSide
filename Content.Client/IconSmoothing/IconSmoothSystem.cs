@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
-using Content.Client._Shitcode.Heretic;
+using Content.Shared._Trauma.Heretic;
 using Content.Shared.IconSmoothing;
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
@@ -62,7 +62,8 @@ namespace Content.Client.IconSmoothing
                 return;
 
             SetCornerLayers((uid, sprite), component);
-            RaiseLocalEvent(uid, new IconSmoothCornersInitializedEvent()); // Goobstation
+            var cornersInitialized = new IconSmoothCornersInitializedEvent(); // Goobstation
+            RaiseLocalEvent(uid, ref cornersInitialized);
 
             if (component.Shader != null)
             {
@@ -80,7 +81,8 @@ namespace Content.Client.IconSmoothing
 
             component.StateBase = newState;
             SetCornerLayers((uid, sprite), component);
-            RaiseLocalEvent(uid, new IconSmoothCornersInitializedEvent()); // Goobstation
+            var cornersInitialized = new IconSmoothCornersInitializedEvent(); // Goobstation
+            RaiseLocalEvent(uid, ref cornersInitialized);
         }
 
         private void SetCornerLayers(Entity<SpriteComponent?> sprite, IconSmoothComponent component)

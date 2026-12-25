@@ -33,3 +33,75 @@
   - type: GrantComponentsStatusEffect
     components:
     - type: TemporaryBlindness
+
+# Trauma's heretic status effect bases. Trauma has dedicated MutedStatusEffect / PressureImmunityStatusEffect
+# components, ours grant the regular components for the status effect's lifetime instead.
+- type: entity
+  abstract: true
+  parent: SpeechStatusEffectBase
+  id: MutedStatusEffectBase
+  name: muted
+  components:
+  - type: StatusEffectAlert
+    alert: Muted
+  - type: Muted
+
+- type: entity
+  parent: [ MutedStatusEffectBase, MobStatusEffectDebuff ]
+  id: StatusEffectMuted
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectPressureImmunity
+  name: pressure immunity
+  components:
+  - type: GrantComponentsStatusEffect
+    components:
+    - type: PressureImmunity
+
+- type: entity
+  parent: StatusEffectPressureImmunity
+  id: StatusEffectPressureImmunityHeretic
+
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: StatusEffectBlindness
+  name: temporary blindness
+  components:
+  - type: StatusEffect
+    whitelist:
+      components:
+      - MobState
+      - Blindable
+      requireAll: true
+  - type: BlindnessStatusEffect
+  - type: ExaminableStatusEffect
+    messageId: status-effect-examine-temporary-blindness
+
+# Trauma status effects referenced by the heretic
+- type: entity
+  parent: StatusEffectMuted
+  id: StatusEffectMutedGhoul
+
+- type: entity
+  parent: StatusEffectBase
+  id: StatusEffectProjectileImmunity
+  name: dodge bullets
+  components:
+  - type: GrantComponentsStatusEffect
+    components:
+    - type: ProjectileImmunity
+
+- type: entity
+  parent: SpeechStatusEffectBase
+  id: StatusEffectRatvarianLanguage
+  name: ratvarian language patterns
+  components:
+  - type: RatvarianLanguage
+
+# Mini: Trauma shows a tears sprite layer (HumanoidVisualEmoteLayers) that our humanoid sprites don't have,
+# the effect itself is kept so the reagents referencing it still work
+- type: entity
+  parent: StatusEffectSpeed
+  id: VisualTearsStatusEffect
+  name: tears

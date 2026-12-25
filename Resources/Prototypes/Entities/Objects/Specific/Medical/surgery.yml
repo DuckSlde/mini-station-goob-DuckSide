@@ -326,6 +326,7 @@
     tags:
     - SurgeryTool
     - SawElectric
+    - CircularSaw # Trauma
 
 - type: entity
   name: advanced circular saw

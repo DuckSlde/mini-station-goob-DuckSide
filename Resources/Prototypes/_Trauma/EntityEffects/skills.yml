@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Trauma grants weapon and medical skills to ghouls through these effects. The skill system is not
+# ported, so they stay empty; GhoulComponent still references them.
+- type: entityEffect
+  id: GhoulSkills
+  effects: []
+
+- type: entityEffect
+  id: GhoulSkillsRemove
+  effects: []

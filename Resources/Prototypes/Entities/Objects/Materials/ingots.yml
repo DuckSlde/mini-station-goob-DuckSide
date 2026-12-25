@@ -35,6 +35,10 @@
   name: gold bar
   suffix: Full
   components:
+  - type: Tag
+    tags:
+    - Ingot
+    - GoldBar # Trauma
   - type: Material
   - type: PhysicalComposition
     materialComposition:
@@ -80,6 +84,10 @@
   name: silver bar
   suffix: Full
   components:
+  - type: Tag
+    tags:
+    - Ingot
+    - SilverBar # Trauma
   - type: Material
   - type: PhysicalComposition
     materialComposition:

@@ -14,7 +14,7 @@ using Content.Shared.Access.Systems;
 using Content.Shared._White.Xenomorphs;
 using Content.Server.AlertLevel;
 using Content.Shared.Emp;
-using Content.Shared.Heretic.Prototypes;
+using Content.Goobstation.Shared._Trauma.Heretic.Events;
 using Content.Shared.NukeOps;
 using Content.Shared.Popups;
 using Content.Shared.Radio.Components;

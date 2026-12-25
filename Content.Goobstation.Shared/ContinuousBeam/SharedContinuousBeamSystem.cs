@@ -32,7 +32,7 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
         _mobQuery = GetEntityQuery<MobStateComponent>();
         _requireTargetQuery = GetEntityQuery<RequireProjectileTargetComponent>();
 
-        SubscribeLocalEvent<ContinuousBeamGunComponent, GunShootOverrideEvent>(OnGunShootOverride);
+        SubscribeLocalEvent<GunContinuousBeamComponent, GunShootOverrideEvent>(OnGunShootOverride);
     }
 
     public override void Update(float frameTime)
@@ -137,7 +137,7 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
         return true;
     }
 
-    private void OnGunShootOverride(Entity<ContinuousBeamGunComponent> ent, ref GunShootOverrideEvent args)
+    private void OnGunShootOverride(Entity<GunContinuousBeamComponent> ent, ref GunShootOverrideEvent args)
     {
         if (!TryComp<ContinuousBeamComponent>(ent, out var beam))
             return;

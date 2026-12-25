@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Shared._Trauma.Heretic.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Serialization;
 
@@ -34,5 +35,8 @@ public sealed partial class MultihitUserHereticEvent : BaseMultihitUserCondition
     public int MinPathStage;
 
     [DataField]
-    public string? RequiredPath;
+    public int MaxPathStage = 10;
+
+    [DataField]
+    public HereticPath? RequiredPath;
 }

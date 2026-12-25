@@ -36,3 +36,17 @@
     duration: 1 # CorvaxGoob item-drop-fix
     autostand: false
     knockdownOnHeavyAttack: false
+
+# Heretic port (Trauma-Station): weapon of the risen Shattered
+- type: entity
+  parent: ArmHammerChangeling
+  id: ArmHammerShattered
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Heretic/Entities/hammer.rsi
+    state: icon
+  - type: Item
+    sprite: _Goobstation/Heretic/Entities/hammer.rsi
+  - type: MeleeWeapon
+    soundHit:
+      collection: GlassBreak

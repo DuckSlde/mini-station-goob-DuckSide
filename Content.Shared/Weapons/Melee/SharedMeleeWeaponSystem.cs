@@ -19,7 +19,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.FixedPoint;
 using Content.Shared._Lavaland.Weapons;
-using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Trauma.Heretic;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Coordinates;
 using Content.Shared.Hands;
@@ -426,7 +426,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
         AttemptAttack(user, weaponUid, weapon, new LightAttackEvent(null, GetNetEntity(weaponUid), GetNetCoordinates(coordinates)), null);
     }
 
-    public bool AttemptLightAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, EntityUid target)
+    public bool AttemptLightAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, EntityUid target,
+        bool canParry = true) // Trauma - added canParry
     {
         if (!TryComp(target, out TransformComponent? targetXform))
             return false;
@@ -456,7 +457,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
     /// Called when a windup is finished and an attack is tried.
     /// </summary>
     /// <returns>True if attack successful</returns>
-    private bool AttemptAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, AttackEvent attack, ICommonSession? session)
+    public bool AttemptAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, AttackEvent attack, ICommonSession? session) // Trauma - made public
     {
         var curTime = Timing.CurTime;
 
@@ -563,7 +564,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
         DirtyField(weaponUid, weapon, nameof(MeleeWeaponComponent.NextAttack));
 
         // Do this AFTER attack so it doesn't spam every tick
-        var ev = new AttemptMeleeEvent(user, weaponUid, weapon, attack is HeavyAttackEvent); // Goob edit
+        var ev = new AttemptMeleeEvent(user, weaponUid, weapon, attack is HeavyAttackEvent, Attack: attack); // Goob edit, Trauma - added Attack
         RaiseLocalEvent(weaponUid, ref ev);
         RaiseLocalEvent(user, ref ev); // Shitmed Change
 
@@ -673,8 +674,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
         }
 
         // Goobstation start
-        var beforeEvent = new BeforeHarmfulActionEvent(user, HarmfulActionType.Harm);
-        RaiseLocalEvent(target.Value, beforeEvent);
+        var beforeEvent = new BeforeHarmfulActionEvent(user, target.Value, HarmfulActionType.Harm, meleeUid); // Trauma - target and weapon
+        RaiseLocalEvent(target.Value, ref beforeEvent);
         if (beforeEvent.Cancelled)
             return;
         // Goobstation end
@@ -857,8 +858,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
                 continue;
 
             // Goobstation start
-            var beforeEvent = new BeforeHarmfulActionEvent(user, HarmfulActionType.Harm);
-            RaiseLocalEvent(entity, beforeEvent);
+            var beforeEvent = new BeforeHarmfulActionEvent(user, entity, HarmfulActionType.Harm, meleeUid); // Trauma - target and weapon
+            RaiseLocalEvent(entity, ref beforeEvent);
             if (beforeEvent.Cancelled)
                 continue;
             // Goobstation end
@@ -1122,8 +1123,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
             return false;
 
         // Goobstation start
-        var beforeEvent = new BeforeHarmfulActionEvent(user, HarmfulActionType.Disarm);
-        RaiseLocalEvent(target, beforeEvent);
+        var beforeEvent = new BeforeHarmfulActionEvent(user, target, HarmfulActionType.Disarm); // Trauma - target
+        RaiseLocalEvent(target, ref beforeEvent);
         if (beforeEvent.Cancelled)
             return false;
 

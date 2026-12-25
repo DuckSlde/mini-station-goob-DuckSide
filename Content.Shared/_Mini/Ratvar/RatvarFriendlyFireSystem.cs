@@ -38,7 +38,7 @@ public sealed class RatvarFriendlyFireSystem : EntitySystem
         if (!IsRatvarAlly(args.User, ent))
             return;
 
-        args.Cancel();
+        args.Cancelled = true; // Trauma - the event is a record struct now
 
         _popup.PopupPredicted(
             Loc.GetString("ratvar-friendly-fire-blocked"),

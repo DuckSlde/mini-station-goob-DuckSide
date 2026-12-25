@@ -5,7 +5,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Common.Interactions;
-using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Trauma.Heretic;
 using Content.Shared._ST.Interaction; // Goob
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;

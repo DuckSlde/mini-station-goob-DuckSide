@@ -13,3 +13,11 @@ store-heretic-path-rust = Путь ржавчины
 store-heretic-path-blade = Путь клинка
 store-heretic-path-cosmos = Путь космоса
 store-heretic-path-side = Побочное знание
+
+store-heretic-path-side-t1 = Побочное знание 1 уровня
+
+store-heretic-path-side-t2 = Побочное знание 2 уровня
+
+store-heretic-path-side-t3 = Побочное знание 3 уровня
+
+store-heretic-path-special = Особое знание

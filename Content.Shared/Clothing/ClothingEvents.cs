@@ -25,6 +25,12 @@ public sealed class GetEquipmentVisualsEvent : EntityEventArgs
     /// </remarks>
     public List<(string, PrototypeLayerData)> Layers = new();
 
+    /// <summary>
+    ///     Where a layer's animation should start, in seconds, by layer key.
+    ///     Lets a non-looping animation carry on from where it already is for someone who just came into view.
+    /// </summary>
+    public Dictionary<string, float> LayersAnimationTime = new();
+
     public GetEquipmentVisualsEvent(EntityUid equipee, string slot)
     {
         Equipee = equipee;

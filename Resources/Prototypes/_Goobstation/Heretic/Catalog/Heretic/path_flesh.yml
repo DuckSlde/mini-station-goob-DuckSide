@@ -7,10 +7,9 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_flesh.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - PrincipleOfHunger
+    knowledge: PrincipleOfHunger
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathFlesh
   conditions:
@@ -35,10 +34,9 @@
   icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - GraspOfFlesh
+    knowledge: GraspOfFlesh
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathFlesh
   conditions:
@@ -49,18 +47,16 @@
     whitelist:
     - Flesh
 
-# side
 - type: listing
   id: HereticFleshPath3
   name: knowledge-path-flesh-s3-name
   description: knowledge-path-flesh-s3-desc
-  icon: { sprite: Objects/Specific/Hydroponics/poppy.rsi, state: dead }
+  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ImperfectRitual
+    knowledge: MarkOfFlesh
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathFlesh
   conditions:
@@ -71,15 +67,15 @@
     whitelist:
     - Flesh
 
+# side
 - type: listing
   id: HereticFleshPath4
   name: knowledge-path-flesh-s4-name
   description: knowledge-path-flesh-s4-desc
-  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
+  icon: { sprite: Objects/Specific/Hydroponics/poppy.rsi, state: dead }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MarkOfFlesh
+    knowledge: ImperfectRitual
   cost:
     KnowledgePoint: 2
   categories:
@@ -99,8 +95,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: flesh_surgery }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - KnittingOfFlesh
+    knowledge: KnittingOfFlesh
   cost:
     KnowledgePoint: 2
   categories:
@@ -113,6 +108,26 @@
     whitelist:
     - Flesh
 
+- type: listing
+  id: HereticFleshArmor
+  name: knowledge-path-flesh-armor-name
+  description: knowledge-path-flesh-armor-desc
+  icon: { sprite: _Goobstation/Heretic/Clothing/OuterClothing/flesh_armor.rsi, state: icon }
+  raiseProductEventOnMind: true
+  productEvent: !type:EventHereticAddKnowledge
+    knowledge: ArmorFlesh
+  cost:
+    KnowledgePoint: 1
+  categories:
+  - HereticPathSpecial
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 5
+    whitelist:
+    - Flesh
+
 # side
 - type: listing
   id: HereticFleshPath6
@@ -121,10 +136,9 @@
   icon: { sprite: _Goobstation/Heretic/eldritch_mobs.rsi, state: raw_prophet }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - RawRitual
+    knowledge: RawRitual
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 2
   categories:
   - HereticPathFlesh
   conditions:
@@ -142,8 +156,7 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_flesh.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - BleedingSteel
+    knowledge: BleedingSteel
   cost:
     KnowledgePoint: 2
   categories:
@@ -164,10 +177,9 @@
   icon: { sprite: _Goobstation/Heretic/eldritch_mobs.rsi, state: stalker }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - LonelyRitual
+    knowledge: LonelyRitual
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 2
   categories:
   - HereticPathFlesh
   conditions:
@@ -185,10 +197,9 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: final_hymn }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - AscensionFlesh
+    knowledge: AscensionFlesh
   cost:
-    KnowledgePoint: 3
+    KnowledgePoint: 2
   categories:
   - HereticPathFlesh
   conditions:

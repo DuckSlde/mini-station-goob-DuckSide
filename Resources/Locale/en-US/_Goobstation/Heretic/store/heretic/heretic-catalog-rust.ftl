@@ -16,9 +16,9 @@ knowledge-path-rust-s2-desc =
     Allows you to rust basic iron walls and floors.
     Gives you immunity to disgust.
 
-knowledge-path-rust-s3-name = Aggressive Spread
+knowledge-path-rust-s3-name = Mark of Rust
 knowledge-path-rust-s3-desc =
-    All wise men know well not to visit the Rusted Hills... Yet the Blacksmith's tale was inspiring.
+    The Blacksmith looks away. To a place lost long ago. "Rusted Hills help those in dire need... at a cost."
 
     Grants you Aggressive Spread, a spell that spreads rust to nearby surfaces.
 
@@ -28,9 +28,9 @@ knowledge-path-rust-s3-desc =
 #
 #     Grants you passive healing and resistance to batons while standing over rust.
 
-knowledge-path-rust-s4-name = Mark of Rust
+knowledge-path-rust-s4-name = Aggressive Spread
 knowledge-path-rust-s4-desc =
-    The Blacksmith looks away. To a place lost long ago. "Rusted Hills help those in dire need... at a cost."
+    All wise men know well not to visit the Rusted Hills... Yet the Blacksmith's tale was inspiring.
 
     Your Mansus Grasp now applies the Mark of Rust. The mark is triggered from an attack with your Rusty Blade.
     When triggered, your victim will suffer heavy disgust.
@@ -68,5 +68,11 @@ knowledge-path-rust-s9-desc =
     The ascension ritual of the Path of Rust.
     Bring 3 rotting or silicon corpses to a transmutation rune to complete the ritual.
     When completed, the ritual site will endlessly spread rust onto any surface, stopping for nothing.
-    Additionally, you will become extremely resilient on rust, healing at much higher rate, regenerating lost limbs and becoming immune to many effects and dangers.
-    You will be able to rust almost anything upon ascending.
+    Additionally, you will become extremely resilient on rust, healing at much higher rate and becoming immune to many effects and dangers.
+
+// Trauma heretic port
+knowledge-path-rust-armor-desc =
+    From beneath warped scrap, the Blacksmith pulls forth an ancient fabric.
+    "Whatever this once stood for is lost. So now, we give it new purpose."
+
+knowledge-path-rust-armor-name = Salvaged Remains

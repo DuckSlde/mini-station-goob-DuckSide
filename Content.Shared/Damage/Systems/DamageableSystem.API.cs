@@ -169,7 +169,7 @@ public sealed partial class DamageableSystem
         if (IsNoOpHeal((ent, ent.Comp), damage)) // Goob
             return damageDone;
 
-        var before = new BeforeDamageChangedEvent(damage, origin, canBeCancelled, targetPart);
+        var before = new BeforeDamageChangedEvent(damage, origin, canBeCancelled, targetPart, Target: ent.Owner); // Trauma - target
         RaiseLocalEvent(ent, ref before);
 
         if (before.Cancelled)
@@ -318,6 +318,9 @@ public sealed partial class DamageableSystem
         // Woundmed
         if (!damageDone.Empty || isWoundable && !damageDoneHypotheticalUncapped.Empty)
         {
+            var dealt = new DamageDealtEvent(damage, origin, interruptsDoAfters, ignoreBlockers, damageDone);
+            RaiseLocalEvent(ent, ref dealt);
+
             OnEntityDamageChanged((ent, ent.Comp), damageDone, interruptsDoAfters, origin,
                 ignoreBlockers, uncappedDamage: damageDoneHypotheticalUncapped); // Woundmed
 

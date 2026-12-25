@@ -3,3 +3,9 @@ roles-antag-heretic-description = Find influences, realize they've all been take
 
 roles-antag-ghoul-name = Ghoul
 roles-antag-ghoul-description = Aid your master in achieving ascension.
+
+// Trauma heretic port
+roles-antag-arena-participant-description = You have been trapped in an arena. The only way out is to slaughter someone else. Kill your captor, or betray your friends - the choice is yours.
+
+// Trauma heretic port
+roles-antag-arena-participant-name = Arena Participant

@@ -11,6 +11,7 @@
     snap:
     - Wall
   components:
+  - type: RustableSurface # Trauma heretic: rusted by the rust heretic (passive level 1+)
   - type: Anchorable
     flags:
     - Anchorable
@@ -134,8 +135,6 @@
   - type: IconSmooth
     key: walls
     base: brick
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 4 # Mark of rust
   - type: CosmicCorruptible # DeltaV - Cosmic Cult
     convertTo: WallCosmicCult
 
@@ -167,8 +166,6 @@
   - type: IconSmooth
     key: walls
     base: clock
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 4 # Mark of rust
   - type: CosmicCorruptible # DeltaV - Cosmic Cult
     convertTo: WallCosmicCult
   - type: WallClock
@@ -219,8 +216,6 @@
         layer:
         - WallLayer
         density: 8000 # really good ramming wall, bananium is rare so it's probably fine
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 4 # Mark of rust
   - type: CosmicCorruptible # DeltaV - Cosmic Cult
     convertTo: WallCosmicCult
 
@@ -286,8 +281,6 @@
   - type: IconSmooth
     key: walls
     base: cult
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 4 # Mark of rust
 
 - type: entity
   parent: BaseWall
@@ -318,8 +311,6 @@
   - type: IconSmooth
     key: walls
     base: debug
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 4 # Mark of rust
 
 - type: entity
   parent: BaseWall
@@ -350,8 +341,6 @@
   - type: IconSmooth
     key: walls
     base: diamond
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 4 # Mark of rust
   - type: CosmicCorruptible # DeltaV - Cosmic Cult
     convertTo: WallCosmicCult
 
@@ -438,8 +427,6 @@
   - type: IconSmooth
     key: walls
     base: ice
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 4 # Mark of rust
   - type: CosmicCorruptible # DeltaV - Cosmic Cult
     convertTo: WallCosmicCult
 
@@ -611,8 +598,8 @@
           layer:
           - WallLayer
           density: 4000
-    - type: RustRequiresPathStage # Goobstation
-      pathStage: 11 # Can't rust
+    - type: RustableSurface # Trauma heretic
+      minPassiveLevel: 4 # Can't rust
     - type: Penetratable # Goobstation - Better snipers
       penetrateDamage: 1000
       damagePenalty: 0.8
@@ -641,8 +628,8 @@
                   max: 1
             - !type:DoActsBehavior
               acts: [ "Destruction" ]
-    - type: RustRequiresPathStage # Goobstation
-      pathStage: 10 # Ascension
+    - type: RustableSurface # Trauma heretic
+      minPassiveLevel: 3
     - type: Penetratable # Goobstation - Better snipers
       penetrateDamage: 200
       damagePenalty: 0.5
@@ -766,8 +753,9 @@
         - WallLayer
         density: 2000
   # <Goobstation>
-  - type: RustRequiresPathStage
-    pathStage: 7 # Toxic blade
+  - type: RustableSurface # Trauma heretic
+    transformsInto: WallReinforcedRust
+    minPassiveLevel: 2
   - type: Penetratable
     penetrateDamage: 100
     damagePenalty: 0.25
@@ -869,8 +857,8 @@
         acts: ["Destruction"]
   - type: RadiationBlocker
     resistance: 5
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 7 # Toxic blade
+  - type: RustableSurface # Trauma heretic
+    minPassiveLevel: 2
     # CorvaxGoob-diagonal-walls-crafts-start
   - type: Construction
     graph: GirderDiagonal
@@ -910,8 +898,8 @@
     base: riveted
   - type: StaticPrice
     price: 150
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 10 # Ascension
+  - type: RustableSurface # Trauma heretic
+    minPassiveLevel: 3
   - type: Penetratable # Goobstation - Better snipers
     penetrateDamage: 200
     damagePenalty: 0.5
@@ -1057,8 +1045,8 @@
     graph: GirderDiagonal
     node: shuttleWallDiagonal
     # CorvaxGoob-diagonal-walls-crafts-end
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 7 # Toxic blade
+  - type: RustableSurface # Trauma heretic
+    minPassiveLevel: 2
   - type: Penetratable # Goobstation - Better snipers
     penetrateDamage: 90
     damagePenalty: 0.3
@@ -1137,8 +1125,8 @@
         layer:
         - WallLayer
         density: 2000
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 7 # Toxic blade
+  - type: RustableSurface # Trauma heretic
+    minPassiveLevel: 2
   - type: Penetratable # Goobstation - Better snipers
     penetrateDamage: 90
     damagePenalty: 0.3
@@ -1150,6 +1138,8 @@
   id: WallSolid
   name: solid wall
   components:
+  - type: RustableSurface
+    transformsInto: WallSolidRust
   - type: Sprite
     sprite: Structures/Walls/solid.rsi
   - type: WallReplacementMarker
@@ -1578,8 +1568,8 @@
   - type: IconSmooth
     key: walls
     base: necropolis
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 10 # Ascension
+  - type: RustableSurface # Trauma heretic
+    minPassiveLevel: 2
   - type: CosmicCorruptible # DeltaV - Cosmic Cult
     convertTo: WallCosmicCult
 
@@ -1608,8 +1598,8 @@
     - mining
     - miningB
   - type: Appearance
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 7 # Toxic blade
+  - type: RustableSurface # Trauma heretic
+    minPassiveLevel: 2
   - type: CosmicCorruptible # DeltaV - Cosmic Cult
     convertTo: WallCosmicCult
 
@@ -1677,8 +1667,8 @@
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 7 # Toxic blade
+  - type: RustableSurface # Trauma heretic
+    minPassiveLevel: 2
   - type: CosmicCorruptible # DeltaV - Cosmic Cult
     convertTo: WallCosmicCult
 
@@ -1730,8 +1720,6 @@
         layer:
         - GlassLayer
   - type: Airtight
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 11 # Can't rust
 
 - type: entity
   id: WallForce
@@ -1774,8 +1762,6 @@
           base:
             True: { state: forcewall }
             False: { state: forcewallspawn }
-    - type: RustRequiresPathStage
-      pathStage: 11 # Can't rust
     - type: PreventCollide
       whitelist:
         components:
